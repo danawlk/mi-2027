@@ -1326,6 +1326,33 @@ aside{position:absolute!important;top:12px!important}
  .hdots::-webkit-scrollbar{display:none}
  .hdots .hd{width:34px!important;height:34px!important;max-width:none!important;border-width:2px!important}
 }
+.hbh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}
+.hbh h2{font:600 26px/1 "Inter Tight",sans-serif!important;text-transform:uppercase!important;letter-spacing:-.03em!important;color:#2D3A47!important;margin:0!important}
+section#lectura .ph{margin-bottom:0}
+.pelw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:16px;align-items:start}
+#lectura #pel .pelw .card{background:#f3f4f6!important;background-image:none!important}
+#lectura #pel .pelw .card.pels{background:#B46A72!important}
+.pelw .card.pels{display:flex;align-items:center;gap:18px;background:#B46A72!important;color:#fff}
+.pels b{display:block;font-size:15px;color:#fff!important}.pels small{color:#fff!important;opacity:.85;font-size:13px}
+.pelbig{font:italic 400 64px/1 "Instrument Serif",serif;color:#fff}
+.pelf{display:grid;grid-template-columns:minmax(0,2fr) 150px 120px auto auto;gap:8px;align-items:center;margin-bottom:10px}
+.pelst{display:flex;gap:0}
+.pelst button{border:0;background:none;padding:2px;font-size:22px;color:#d6dbe1;min-height:0;cursor:pointer}
+.pelst button.on{color:#B46A72}
+.pell{display:flex;flex-direction:column}
+.pelr{display:grid;grid-template-columns:50px minmax(0,1fr) auto 34px;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid #e5e7eb}
+.pelr b{display:block;font-weight:600;font-size:15px;overflow-wrap:anywhere}.pelr small{color:#6b7280;font-size:12px}
+.peld{font-size:12px;color:#6b7280;font-weight:600}
+.pelsr{color:#B46A72;font-size:14px;letter-spacing:1px}.pelsr i{font-style:normal;color:#d6dbe1}
+@media(max-width:700px){.pelw{grid-template-columns:1fr}.pelf{grid-template-columns:1fr 1fr}.pelf #pelt{grid-column:1/-1}.pelf .btn{grid-column:1/-1;justify-content:center}.pelst{grid-column:1/-1;justify-content:center}.pelst button{font-size:30px;padding:2px 6px}.hbh h2{font-size:22px}}
+.pelx{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+#pel .pelx .btn{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;font-weight:500!important}
+#pel .pelsg .btn{justify-content:center}
+.pelsg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;border-left:3px solid #B46A72}
+.pelsg small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280}
+.pelsg b{display:block;font-size:17px;font-weight:600}
+.pelsg span{font-size:12px;color:#6b7280}
+@media(max-width:700px){.pelx .btn{flex:1;justify-content:center}.pelsg{grid-template-columns:1fr auto}.pelsg>div{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1338,7 +1365,7 @@ aside{position:absolute!important;top:12px!important}
   <div class="grp">PLAN</div>
   <button data-v="hoy" title="Hoy"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>Hoy</button><button data-v="semana" title="Semana"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semana</button><button data-v="mes" title="Mes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 13h2M12 13h2M16 13h2M8 17h2M12 17h2"/></svg>Mes</button>
   <div class="grp">SEGUIMIENTO</div>
-  <button data-v="habitos" title="Hábitos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Hábitos</button><button data-v="lectura" title="Lectura"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h6v15H4zM10 5h4v15h-4zM15 6l4-1 2 14-4 1z"/></svg>Lectura</button><button data-v="metas" title="Metas"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Metas</button>
+  <button data-v="habitos" title="Hábitos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Hábitos</button><button data-v="lectura" title="Lectura"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h6v15H4zM10 5h4v15h-4zM15 6l4-1 2 14-4 1z"/></svg>Hobbies</button><button data-v="metas" title="Metas"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Metas</button>
   <div class="grp">VIDA</div>
   <button data-v="ciclo" title="Mi ciclo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/><circle cx="12" cy="12" r="2"/></svg>Mi ciclo</button><button data-v="gastos" title="Gastos"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3M9 13h6"/></svg>Gastos</button><button data-v="ahorro" title="Ahorro"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18M6 6l9-3 2 3"/></svg>Ahorro</button>
  </nav>
@@ -1391,8 +1418,11 @@ aside{position:absolute!important;top:12px!important}
  </section>
 
  <section id="lectura" hidden>
-  <div class="ph"><div><h1>Lectura <em>2027</em></h1></div><div class="tools"><button class="btn" id="nbook">+ Nuevo libro</button></div></div>
+  <div class="ph"><div><h1>Hobbies <em>2027</em></h1></div></div>
+  <div class="hbh"><h2>Lectura</h2><button class="btn" id="nbook">+ Nuevo libro</button></div>
   <div id="lec"></div>
+  <div class="hbh"><h2>Pelis vistas</h2></div>
+  <div id="pel"></div>
  </section>
 
  <section id="ciclo" hidden>
@@ -1735,6 +1765,23 @@ const BK='<path d="M4 5h6v15H4zM10 5h4v15h-4zM15 6l4-1 2 14-4 1z"/>';
 const COV=['#5d6a2e,#3f5a3f','#3f6f8a,#284b5e','#8a6248,#5e4130','#c9a35b,#8f6f2f','#740f35,#4a0a22','#6f5f8a,#4a3f5e'];
 const okImg=u=>typeof u==='string'&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)||/^img\/[\w-]+\.(jpg|png|webp)$/.test(u));
 const cov=(id,b,cls='')=>{if(okImg(b.img))return `<div class="cover img ${cls}" style="background-image:url('${b.img}')" role="img" aria-label="Tapa de ${esc(b.title)}"></div>`;let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))%997;return `<div class="cover ${cls}" style="background:linear-gradient(135deg,${COV[h%COV.length]})">${esc(b.title)}<small>${esc(b.author||'')}</small></div>`};
+
+
+let PCAT=[];fetch('pelis.json').then(r=>r.json()).then(j=>{PCAT=j;let dl=document.getElementById('pelcat');if(!dl){dl=document.createElement('datalist');dl.id='pelcat';document.body.appendChild(dl)}dl.innerHTML=j.map(p=>`<option value="${esc(p[0])}">${esc(p[1]+' · '+p[2])}</option>`).join('')}).catch(()=>{});
+document.addEventListener('click',e=>{if(!e.target.closest('#pelluck'))return;const seen=new Set((S.config.pelis?.list||[]).map(p=>p.t.toLowerCase()));const pool=PCAT.filter(p=>!seen.has(p[0].toLowerCase()));if(!pool.length)return;const p=pool[Math.floor(Math.random()*pool.length)];
+ $('pelsug').innerHTML=`<div class="pelsg"><div><small>Esta noche:</small><b>${esc(p[0])}</b><span>${[p[1],p[4],p[3],p[2]].filter(Boolean).map(esc).join(' · ')}${p[5]?' · IMDb '+esc(p[5]):''}</span></div><button type="button" class="btn" id="pelok" data-t="${esc(p[0])}">La vimos</button><button type="button" class="icon" id="pelotra" aria-label="Otra">↻</button></div>`});
+document.addEventListener('click',e=>{if(e.target.closest('#pelotra')){$('pelluck').click();return}const b=e.target.closest('#pelok');if(!b)return;$('pelt').value=b.dataset.t;$('pelsug').innerHTML='';$('pelt').focus()});
+let pelR=0;
+function rPelis(){const el=$('pel');if(!el||el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+ const P=S.config.pelis||{list:[]},L=[...(P.list||[])].map((p,i)=>({...p,i})).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+ const mo=MES[T0().getMonth()],mk=key(T0()).slice(0,7),nm=L.filter(p=>(p.d||'').startsWith(mk)).length,st=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
+ el.innerHTML=`<div class="pelw"><div class="card pels"><div class="pelbig">${L.length}</div><div><b>${L.length===1?'peli vista':'pelis vistas'} en 2027</b><small>${nm} en ${mo}</small></div></div>
+ <div class="card"><form class="pelf" id="pelf"><input type="text" id="pelt" list="pelcat" autocomplete="off" placeholder="Buscá o escribí la peli" aria-label="Peli" required><input type="date" id="peld" min="2027-01-01" value="${key(T0())}" aria-label="Fecha"><select id="pelw2" aria-label="Dónde"><option>En casa</option><option>Cine</option></select><span class="pelst" id="pelst">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=pelR?'on':''}" aria-label="${n} estrellas">★</button>`).join('')}</span><button class="btn">Agregar</button></form>
+ <div class="pelx"><button type="button" class="btn ghost" id="pelluck">🎲 ¿Qué vemos hoy?</button><a class="btn ghost" href="https://claude.ai/artifact/N9pTggngP71AdU2fDYjau3" target="_blank" rel="noopener">Nuestra lista de pelis ↗</a></div><div id="pelsug"></div><div class="pell">${L.length?L.map(p=>`<div class="pelr"><span class="peld">${p.d?p.d.slice(8,10)+'/'+p.d.slice(5,7):''}</span><div><b>${esc(p.t)}</b><small>${[p.y,p.dr,p.w].filter(Boolean).map(esc).join(' · ')}</small></div><span class="pelsr">${p.r?st(p.r):''}</span><button class="icon peldel" data-i="${p.i}" aria-label="Borrar">×</button></div>`).join(''):'<p class="lbl" style="padding:6px 2px">Todavía no anotaste pelis.</p>'}</div></div></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#pelst button');if(b){pelR=+b.dataset.n===pelR?0:+b.dataset.n;document.querySelectorAll('#pelst button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=pelR));return}
+ const d=e.target.closest('.peldel');if(d&&loaded){const P=S.config.pelis||{list:[]};P.list.splice(+d.dataset.i,1);S.config.pelis=P;save('config','pelis',0);rPelis()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='pelf')return;e.preventDefault();if(!loaded)return;const t=$('pelt').value.trim();if(!t)return;const P=S.config.pelis||{list:[]};P.list=P.list||[];const c=PCAT.find(x=>x[0].toLowerCase()===t.toLowerCase());P.list.push({t:c?c[0]:t,y:c?c[1]:'',dr:c?c[2]:'',d:$('peld').value,w:$('pelw2').value,r:pelR});S.config.pelis=P;pelR=0;save('config','pelis',0);$('pelt').value='';$('pelt').blur();rPelis()});
 function rLectura(){
  if(document.activeElement?.closest('#lec'))return;
  const all=Object.entries(S.books).filter(([,b])=>b),cur=all.filter(([,b])=>b.status!=='leido').sort((a,b)=>(b[1].start||'').localeCompare(a[1].start||'')),read=all.filter(([,b])=>b.status==='leido').sort((a,b)=>(b[1].end||'').localeCompare(a[1].end||''));
@@ -1758,7 +1805,7 @@ function rLectura(){
  <div class="card" style="grid-area:stats"><div class="ch">${IC('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}<div><h3>Estadísticas</h3><p>Todo lo que llevás leído</p></div></div><div class="stats" style="margin:0;grid-template-columns:1fr 1fr"><div class="stat"><b>${read.length}</b><span>libros leídos</span></div><div class="stat"><b>${cur.length}</b><span>leyendo ahora</span></div><div class="stat"><b>${avgR?n1(avgR):'—'}</b><span>puntaje promedio</span></div><div class="stat"><b>${read.length?n1(read.reduce((a,[id])=>a+bdays(id),0)/read.length):'—'}</b><span>días promedio por libro</span></div><div class="stat"><b>${Object.keys(perDay).length}</b><span>días con lectura</span></div></div></div>
  </div>
  <div class="card" style="margin-top:16px"><div class="ch">${IC('<path d="M4 4v16M8 4v16M12 6l4 14M18 4v16"/>')}<div><h3>Mi estante</h3><p>${read.length} ${read.length===1?'libro terminado':'libros terminados'}</p></div></div><div class="shelf">${read.length?read.map(([id,b])=>`<div class="bc sm">${cov(id,b,'s')}${stars(id,b.rating)}<span class="lbl">${dn(bdays(id))}</span></div>`).join(''):'<p class="lbl">Acá van a aparecer los libros que termines.</p>'}</div></div>`;
- $('lec').innerHTML=h;
+ $('lec').innerHTML=h;rPelis();
 }
 let lmo=new Date().getFullYear()<2027?new Date(2027,0,1):new Date(new Date().getFullYear(),new Date().getMonth(),1);
 function rHlec(){const el=$('hlec');if(!el||el.contains(document.activeElement))return;const cb=curBook();
