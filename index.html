@@ -1266,6 +1266,12 @@ aside{position:absolute!important;top:12px!important}
  .mcal .cell .lbl{display:none}
  #ciclo .ch{flex-wrap:wrap;gap:8px}
  .mt{display:block;overflow-x:auto}
+ .mt table{min-width:1290px!important;border-spacing:5px!important}
+ .mt td.c .mc{height:34px!important;min-width:32px;border-radius:10px!important}
+ .mt th{font-size:12px!important}
+ .mt td.n{position:sticky;left:0;z-index:2;background:#f3f4f6;font-size:13px!important;padding-right:8px!important;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+ .mt th:first-child{position:sticky;left:0;z-index:2;background:#f3f4f6}
+ .mt td.k{display:none}
 }
 </style>
 </head>
@@ -1492,7 +1498,7 @@ function rHoy(){
  const H2=habits(),hd=H2.filter(x=>d[x.id]).length;
  $('hchips').innerHTML=H2.map((x,j)=>`<button class="hc" data-h="${esc(x.id)}" aria-pressed="${!!d[x.id]}" style="--hc:${hcol(x,j)}">${hicon(x)}${esc(x.name)}</button>`).join('');
  $('habl').innerHTML=`<b>${hd}</b> de ${H2.length}`;
- $('ht').innerHTML=monthTracker(dt.getFullYear(),dt.getMonth());rHlec();rHcic();rHmeta();rHfecha();rCdown();
+ $('ht').innerHTML=monthTracker(dt.getFullYear(),dt.getMonth());requestAnimationFrame(()=>{const w=document.querySelector('#ht .mt'),t=w&&w.querySelector('th.today');if(w&&t&&innerWidth<=700&&!w.dataset.sc){w.dataset.sc=1;w.scrollLeft=Math.max(0,t.offsetLeft-150)}});rHlec();rHcic();rHmeta();rHfecha();rCdown();
  need(monday(dt),addD(monday(dt),7));const [gy,gm,gd]=cur.split('-').map(Number);$('gopen').href=`https://calendar.google.com/calendar/r/day/${gy}/${gm}/${gd}`;$('gcal').innerHTML=agendaList(cur);{const t=`${MES[dt.getMonth()].toUpperCase()} 2027 <i>✿</i> ${DIA[dt.getDay()].toUpperCase()} ${dt.getDate()} <i>✿</i> `;$('hband').innerHTML=`<span>${t.repeat(8)}</span>`}rWork();{const w=workOf(cur),L=ownEv(cur).find(e=>/🪼/.test(e.t));$('hstatus').innerHTML=w.off?`<span class="hst off">🪼 ${L?esc(L.t.replace(/^🪼\s*/,'')):'Día libre'}</span>`:`<span class="hst">🪿 Trabajo ${w.from.replace(/^0/,'')} a ${w.to.replace(/^0/,'')}</span>`}
 }
 $('note').addEventListener('input',e=>{if(!loaded)return;day(cur).note=e.target.value;save('days',cur)});
