@@ -1355,6 +1355,47 @@ section#lectura .ph{margin-bottom:0}
 .pelsg b{display:block;font-size:17px;font-weight:600}
 .pelsg span{font-size:12px;color:#6b7280}
 @media(max-width:700px){.pelx .btn{flex:1;justify-content:center}.pelsg{grid-template-columns:1fr auto}.pelsg>div{grid-column:1/-1}}
+/* ---- Casa ---- */
+#casa .cs-top{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:6px}
+#casa .cs-card{border-radius:20px;padding:18px 20px;background:#f3f4f6}
+#casa .cs-rep{background:#2D3A47;color:#fff}
+#casa .cs-card small{display:block;font:500 12px/1 "Inter Tight",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:12px}
+#casa .cs-nums{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap;font:500 14px "Inter Tight",sans-serif}
+#casa .cs-rep .cs-nums span{color:#fff!important}
+#casa .cs-nums i{font:italic 400 40px/1 "Instrument Serif",serif;margin-right:4px}
+#casa .cs-bar{display:flex;height:8px;border-radius:8px;overflow:hidden;margin-top:14px;background:#fff3}
+#casa .cs-bar span{display:block;transition:width .3s}
+#casa .cs-rep .cs-bar span:first-child{background:#F7C8D3!important}
+#casa .cs-rep .cs-bar span:last-child{background:#A9B7C6!important}
+#casa .cs-list{display:flex;flex-direction:column;gap:8px}
+#casa .cs-row{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e7e9ee;border-radius:16px;padding:12px 16px;min-height:56px}
+#casa .cs-row.done{background:#f3f4f6}
+#casa .cs-row.done .cs-tx b{text-decoration:line-through;color:#6b7480}
+#casa .cs-ck{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #2D3A47;background:#fff;cursor:pointer;padding:0;position:relative}
+#casa .cs-ck[aria-pressed=true]{background:#2D3A47}
+#casa .cs-ck[aria-pressed=true]::after{content:"";position:absolute;left:9px;top:5px;width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+#casa .cs-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#casa .cs-tx b{font:600 16px/1.25 "Inter Tight",sans-serif;color:#2D3A47}
+#casa .cs-tx small{font:400 13px/1.3 "Inter Tight",sans-serif;color:#6b7480}
+#casa .cs-tx small::first-letter{text-transform:uppercase}
+#casa .cs-late{color:#B46A72;font-weight:600}
+#casa .cs-who{flex:none;font:600 12px/1 "Inter Tight",sans-serif;color:#fff;background:var(--wc);border-radius:20px;padding:7px 11px}
+#casa .cs-fut{min-height:48px;padding:10px 16px}
+#casa .cs-fut .cs-who{background:none;color:var(--wc);border:1.5px solid var(--wc)}
+#casa .cs-dh{font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b7480;margin:10px 0 2px 4px}
+#casa .cs-dh:first-child{margin-top:0}
+#casa .cs-ed{flex:none;background:none;border:0;font:500 13px "Inter Tight",sans-serif;color:#6b7480;cursor:pointer;padding:6px}
+#casa .cs-ed:hover{color:#2D3A47}
+#casa .cs-n{font:italic 400 26px/1 "Instrument Serif",serif;color:#6b7480}
+#casa .cs-empty{margin:0;color:#6b7480;font:400 14px "Inter Tight",sans-serif;padding:14px 16px;background:#f3f4f6;border-radius:16px}
+#casa .cs-form{display:flex;flex-wrap:wrap;gap:10px;background:#f3f4f6;border-radius:20px;padding:16px;margin-top:14px}
+#casa .cs-list .cs-form{margin-top:0}
+#casa .cs-form select,#casa .cs-form input{flex:1 1 160px;height:44px;border:1px solid #e7e9ee;border-radius:12px;background:#fff;padding:0 12px;font:400 15px "Inter Tight",sans-serif;color:#2D3A47}
+#casa .cs-form [hidden]{display:none}
+#casa .cs-fb{display:flex;gap:10px;justify-content:flex-end;flex:1 1 100%;align-items:center}
+#casa .cs-del{margin-right:auto;background:none;border:0;color:#B46A72;font:600 14px "Inter Tight",sans-serif;cursor:pointer}
+@media(max-width:700px){#casa .cs-top{grid-template-columns:1fr}#casa .cs-nums i{font-size:34px}#casa .cs-row{padding:12px 14px;gap:12px}#casa .cs-form select,#casa .cs-form input{flex:1 1 100%}}
+
 </style>
 </head>
 <body>
@@ -1367,7 +1408,7 @@ section#lectura .ph{margin-bottom:0}
   <div class="grp">PLAN</div>
   <button data-v="hoy" title="Hoy"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>Hoy</button><button data-v="semana" title="Semana"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semana</button><button data-v="mes" title="Mes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 13h2M12 13h2M16 13h2M8 17h2M12 17h2"/></svg>Mes</button>
   <div class="grp">SEGUIMIENTO</div>
-  <button data-v="habitos" title="Hábitos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Hábitos</button><button data-v="lectura" title="Lectura"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h6v15H4zM10 5h4v15h-4zM15 6l4-1 2 14-4 1z"/></svg>Hobbies</button><button data-v="metas" title="Metas"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Metas</button>
+  <button data-v="habitos" title="Hábitos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Hábitos</button><button data-v="lectura" title="Lectura"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h6v15H4zM10 5h4v15h-4zM15 6l4-1 2 14-4 1z"/></svg>Hobbies</button><button data-v="metas" title="Metas"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Metas</button><button data-v="casa" title="Casa"><svg class="i" viewBox="0 0 24 24"><path d="M4 21h16M6 21V10l6-5 6 5v11M10 21v-6h4v6"/></svg>Casa</button>
   <div class="grp">VIDA</div>
   <button data-v="ciclo" title="Mi ciclo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/><circle cx="12" cy="12" r="2"/></svg>Mi ciclo</button><button data-v="gastos" title="Gastos"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3M9 13h6"/></svg>Gastos</button><button data-v="ahorro" title="Ahorro"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18M6 6l9-3 2 3"/></svg>Ahorro</button>
  </nav>
@@ -1403,7 +1444,7 @@ section#lectura .ph{margin-bottom:0}
  <section id="semana" hidden>
   <div class="ph"><div><div class="kick" id="wkick">SEMANA</div><h1 id="wtitle"></h1></div><div class="tools"><button class="icon" id="wprev" aria-label="Semana anterior">‹</button><button class="btn ghost" id="wtoday">Esta semana</button><button class="icon" id="wnext" aria-label="Semana siguiente">›</button></div></div>
   <div id="qaw"></div><div class="card wvcard"><div class="wv" id="wv"></div></div><div id="wvl" class="wl"></div>
-  <div class="card" style="margin-top:16px"><div class="ch"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 21h16M7 21V11l5-7 5 7v10M10 21v-5h4v5"/></svg></div><div style="flex:1"><h3>Limpieza</h3></div><span class="lbl" id="ccnt"></span></div><div id="clean"></div></div>
+  <div class="card" style="margin-top:16px" hidden><div class="ch"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 21h16M7 21V11l5-7 5 7v10M10 21v-5h4v5"/></svg></div><div style="flex:1"><h3>Limpieza</h3></div><span class="lbl" id="ccnt"></span></div><div id="clean"></div></div>
  </section>
 
  <section id="mes" hidden>
@@ -1419,6 +1460,10 @@ section#lectura .ph{margin-bottom:0}
   <div id="heats"></div>
  </section>
 
+ <section id="casa" hidden>
+  <div class="ph"><div><h1>Casa <em>2027</em></h1></div><div class="tools"><button class="btn" id="nct">+ Nueva tarea</button></div></div>
+  <div id="csx"></div>
+ </section>
  <section id="lectura" hidden>
   <div class="ph"><div><h1>Hobbies <em>2027</em></h1></div></div>
   <div class="hbh"><h2>Lectura</h2><button class="btn" id="nbook">+ Nuevo libro</button></div>
@@ -1472,7 +1517,7 @@ const AREAS=['Salud','Plata','Trabajo','Hogar','Pareja','Familia','Aprendizaje',
 const STATUS=['Por empezar','En curso','Cumplida','Trabada'];
 
 let db=null,loaded=false;
-const S={days:{},goals:{},months:{},events:{},savings:{},wheel:{},config:{},books:{},clean:{}};
+const S={days:{},goals:{},months:{},events:{},savings:{},wheel:{},config:{},books:{},clean:{},casa:{}};
 const T0=()=>new Date()<new Date(2027,0,1)?new Date(2027,0,1):new Date();
 let cur=key(T0()),wk=monday(T0()),mon=new Date(2027,0,1);
 {const t=new Date();if(t.getFullYear()===2027)mon=new Date(2027,t.getMonth(),1);}
@@ -2261,12 +2306,65 @@ $('work').addEventListener('click',e=>{if(e.target.closest('#wtog')){wOpen=!wOpe
 $('work').addEventListener('change',e=>{if(!loaded)return;const t=e.target;if(t.id!=='wfrom'&&t.id!=='wto')return;const w=workOf(cur);setWork({from:$('wfrom').value||w.from,to:$('wto').value||w.to,...(w.fer?{fer:true}:{})});rHoy()});
 
 function rMe(){const g=Object.values(S.goals).filter(Boolean);const p=g.length?Math.round(g.reduce((a,x)=>a+(+x.progress||0),0)/g.length):0;$('melv').textContent=`${p}% de mis metas`;$('mebar').style.width=p+'%'}
-function render(){rMe();({hoy:rHoy,semana:rSemana,mes:rMes,habitos:rHabitos,lectura:rLectura,ciclo:rCiclo,metas:rMetas,ahorro:rAhorro,gastos:rGastos})[view]();if(innerWidth<=700)requestAnimationFrame(()=>document.querySelectorAll('.hdots').forEach(d=>{if(d.dataset.sc)return;const t=d.querySelector('.tdy');if(t){d.dataset.sc=1;d.scrollLeft=Math.max(0,t.offsetLeft-d.clientWidth/2)}}))}
+function render(){rMe();({hoy:rHoy,semana:rSemana,mes:rMes,habitos:rHabitos,lectura:rLectura,ciclo:rCiclo,metas:rMetas,ahorro:rAhorro,gastos:rGastos,casa:rCasa})[view]();if(innerWidth<=700)requestAnimationFrame(()=>document.querySelectorAll('.hdots').forEach(d=>{if(d.dataset.sc)return;const t=d.querySelector('.tdy');if(t){d.dataset.sc=1;d.scrollLeft=Math.max(0,t.offsetLeft-d.clientWidth/2)}}))}
 
+
+/* ---------- CASA ---------- */
+const CW={Dana:'#B46A72',Ariel:'#4f7c96','Los dos':'#2D3A47'};
+const CFREQ=[[1,'Todos los días'],[7,'Cada semana'],[14,'Cada 15 días'],[30,'Cada mes']];
+const CPRE=['Sacar basura','Lavar platos','Cocinar','Compra del súper','Lavar ropa','Colgar y doblar ropa','Limpiar baño','Limpiar cocina','Limpiar habitación','Limpiar living comedor','Limpiar oficina','Limpiar patio','Aspirar','Trapear pisos','Cambiar sábanas','Regar plantas','Bañar animales','Limpiar aspiradora','Limpiar heladera'];
+let csForm=false,csEdit=null;
+const CT=()=>S.config.casa?.list||[];
+function setCT(list){S.config.casa={list};save('config','casa',0)}
+function csStart(x){const a=parse(x.since||'2027-01-01');if(x.f>=7&&x.dow!=null){let d=a;while(d.getDay()!==+x.dow)d=addD(d,1);return d}return a}
+function csNext(x,from){if(+x.f===30){const n=new Date(from);n.setMonth(n.getMonth()+1);return n}return addD(from,+x.f)}
+function csDue(x){const l=S.casa[x.id]?.last;let n=l?csNext(x,parse(l)):csStart(x);if(l&&+x.f>=7&&x.dow!=null&&+x.f!==30){while(n.getDay()!==+x.dow)n=addD(n,-1)}const t=T0();t.setHours(0,0,0,0);let g=0;while(csNext(x,n)<=t&&g++<400)n=csNext(x,n);return n}
+function csWho(x){if(x.who!=='Turnos')return x.who;const lb=S.casa[x.id]?.by;return lb==='Dana'?'Ariel':'Dana'}
+function csDone(x,k){const r=S.casa[x.id]||(S.casa[x.id]={log:[]});r.log=r.log||[];const by=csWho(x);r.log.push({d:k,by});r.last=k;r.by=by;save('casa',x.id,0)}
+function csUndo(x,k){const r=S.casa[x.id];if(!r?.log)return;const i=r.log.map(e=>e.d).lastIndexOf(k);if(i<0)return;r.log.splice(i,1);const p=r.log[r.log.length-1];r.last=p?.d||null;r.by=p?.by||null;save('casa',x.id,0)}
+const csPill=w=>`<span class="cs-who" style="--wc:${CW[w]||'#6b6b34'}">${esc(w)}</span>`;
+const csFq=x=>{const f=CFREQ.find(y=>y[0]===+x.f)?.[1]||'';return +x.f===7||+x.f===14?`${f} · ${DIA[+x.dow??1]}`:f};
+function csMigrate(){if(S.config.casa||!loaded)return;const L=S.config.limpieza?.list||[];if(!L.length)return;setCT(L.map(x=>({id:x.id,t:x.t,f:7,dow:+x.d,who:x.who,since:'2027-01-01'})))}
+function rCasa(){csMigrate();const el=$('csx');if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+ const L=CT(),t0=T0(),tk=key(t0),mk=tk.slice(0,7);
+ // reparto del mes
+ const cnt={Dana:0,Ariel:0};for(const x of L)for(const e of S.casa[x.id]?.log||[])if(e.d.slice(0,7)===mk){if(e.by==='Los dos'){cnt.Dana++;cnt.Ariel++}else if(cnt[e.by]!=null)cnt[e.by]++}
+ const tot=cnt.Dana+cnt.Ariel,pd=tot?Math.round(cnt.Dana/tot*100):50;
+ // hoy y atrasadas
+ const due=L.map(x=>({x,d:csDue(x)})),hoy=due.filter(o=>key(o.d)<=tk).sort((a,b)=>a.d-b.d),hechasHoy=L.filter(x=>(S.casa[x.id]?.log||[]).some(e=>e.d===tk));
+ const prox=[];for(let i=1;i<=7;i++){const k=key(addD(t0,i));const it=due.filter(o=>key(o.d)===k);if(it.length)prox.push([k,it])}
+ const row=(o,done)=>{const x=o.x,late=Math.round((parse(tk)-parse(key(o.d)))/864e5);const w=done?(S.casa[x.id]?.log||[]).filter(e=>e.d===tk).pop()?.by:csWho(x);
+  return `<div class="cs-row${done?' done':''}"><button class="cs-ck" data-id="${esc(x.id)}" data-u="${done?1:''}" aria-pressed="${!!done}" aria-label="Hecha"></button><div class="cs-tx"><b>${esc(x.t)}</b><small>${csFq(x)}${!done&&late>0?` · <span class="cs-late">${late===1?'desde ayer':`hace ${late} días`}</span>`:''}</small></div>${csPill(w)}</div>`};
+ let h=`<div class="cs-top"><div class="cs-card cs-rep"><small>Reparto de ${MES[t0.getMonth()]}</small><div class="cs-nums"><span style="color:${CW.Dana}"><i>${cnt.Dana}</i> Dana</span><span style="color:${CW.Ariel}"><i>${cnt.Ariel}</i> Ariel</span></div><div class="cs-bar"><span style="width:${pd}%;background:${CW.Dana}"></span><span style="width:${100-pd}%;background:${CW.Ariel}"></span></div></div>
+ <div class="cs-card cs-hoyn"><small>Hoy</small><div class="cs-nums"><span><i>${hoy.length}</i> pendientes</span><span><i>${hechasHoy.length}</i> hechas</span></div></div></div>`;
+ if(csForm)h+=csFormH();
+ h+=`<div class="hbh"><h2>Hoy toca</h2></div><div class="cs-list">${hoy.length||hechasHoy.length?hoy.map(o=>row(o)).join('')+hechasHoy.filter(x=>!hoy.some(o=>o.x.id===x.id)).map(x=>row({x,d:t0},true)).join(''):`<p class="cs-empty">Nada pendiente.</p>`}</div>`;
+ if(prox.length)h+=`<div class="hbh"><h2>Próximos días</h2></div><div class="cs-list">${prox.map(([k,it])=>`<div class="cs-dh">${DIA[parse(k).getDay()]} ${parse(k).getDate()}</div>${it.map(o=>`<div class="cs-row cs-fut"><div class="cs-tx"><b>${esc(o.x.t)}</b><small>${csFq(o.x)}</small></div>${csPill(csWho(o.x))}</div>`).join('')}`).join('')}</div>`;
+ h+=`<div class="hbh"><h2>Todas las tareas</h2><span class="cs-n">${L.length}</span></div><div class="cs-list">${L.length?L.map(x=>csEdit===x.id?csFormH(x):`<div class="cs-row cs-all"><div class="cs-tx"><b>${esc(x.t)}</b><small>${csFq(x)}${x.who==='Turnos'?' · se turnan':''}</small></div>${csPill(x.who==='Turnos'?'Turnos':x.who)}<button class="cs-ed" data-id="${esc(x.id)}" aria-label="Editar">Editar</button></div>`).join(''):`<p class="cs-empty">Todavía no hay tareas.</p>`}</div>`;
+ el.innerHTML=h}
+function csFormH(x){const e=x||{f:7,dow:1,who:'Dana'},pre=!x||CPRE.includes(e.t);
+ return `<form class="cs-form" data-id="${x?esc(x.id):''}"><select class="cs-t" aria-label="Tarea">${CPRE.map(t=>`<option${e.t===t?' selected':''}>${t}</option>`).join('')}<option value="__otra"${pre?'':' selected'}>Otra…</option></select><input class="cs-to" type="text" placeholder="¿Cuál?" value="${pre?'':esc(e.t)}"${pre?' hidden':''}>
+ <select class="cs-f" aria-label="Frecuencia">${CFREQ.map(([v,n])=>`<option value="${v}"${+e.f===v?' selected':''}>${n}</option>`).join('')}</select>
+ <select class="cs-d" aria-label="Día"${+e.f===7||+e.f===14?'':' hidden'}>${[1,2,3,4,5,6,0].map(d=>`<option value="${d}"${+e.dow===d?' selected':''}>${DIA[d][0].toUpperCase()+DIA[d].slice(1)}</option>`).join('')}</select>
+ <select class="cs-w" aria-label="Quién">${[...Object.keys(CW),'Turnos'].map(w=>`<option${e.who===w?' selected':''}>${w}</option>`).join('')}</select>
+ <div class="cs-fb">${x?`<button type="button" class="cs-del">Borrar</button>`:''}<button type="button" class="btn ghost cs-x">Cancelar</button><button class="btn">${x?'Guardar':'Agregar'}</button></div></form>`}
+$('nct').onclick=()=>{csForm=!csForm;csEdit=null;rCasa()};
+$('csx').addEventListener('click',e=>{if(!loaded)return;const t=e.target,L=CT(),tk=key(T0());
+ const c=t.closest('.cs-ck');if(c){const x=L.find(y=>y.id===c.dataset.id);if(!x)return;if(c.dataset.u)csUndo(x,tk);else{csDone(x,tk);toast(`${x.t}: hecha`,()=>{csUndo(x,tk);rCasa()})}rCasa();return}
+ const ed=t.closest('.cs-ed');if(ed){csEdit=ed.dataset.id;csForm=false;rCasa();return}
+ if(t.closest('.cs-x')){csEdit=null;csForm=false;rCasa();return}
+ const d=t.closest('.cs-del');if(d){const id=d.closest('form').dataset.id,LL=JSON.parse(JSON.stringify(L)),i=LL.findIndex(y=>y.id===id),old=LL.splice(i,1)[0];setCT(LL);csEdit=null;rCasa();toast('Tarea borrada',()=>{const R=JSON.parse(JSON.stringify(CT()));R.splice(i,0,old);setCT(R);rCasa()})}});
+$('csx').addEventListener('change',e=>{const f=e.target.closest('form');if(!f)return;if(e.target.classList.contains('cs-t')){const o=e.target.value==='__otra';f.querySelector('.cs-to').hidden=!o;if(o)f.querySelector('.cs-to').focus()}if(e.target.classList.contains('cs-f')){const v=+e.target.value;f.querySelector('.cs-d').hidden=!(v===7||v===14)}});
+$('csx').addEventListener('submit',e=>{e.preventDefault();if(!loaded)return;const f=e.target,q=s=>f.querySelector(s);const tv=q('.cs-t').value==='__otra'?q('.cs-to').value.trim():q('.cs-t').value;if(!tv)return;
+ const fq=+q('.cs-f').value,o={t:tv,f:fq,who:q('.cs-w').value};if(fq===7||fq===14)o.dow=+q('.cs-d').value;
+ const L=JSON.parse(JSON.stringify(CT())),id=f.dataset.id;
+ if(id){const x=L.find(y=>y.id===id);const ch=x.f!==o.f||x.dow!==o.dow;Object.assign(x,o);if(!(fq===7||fq===14))delete x.dow;if(ch)x.since=key(T0())}
+ else L.push({id:'h'+Date.now(),...o,since:key(T0())});
+ setCT(L);csForm=false;csEdit=null;document.activeElement?.blur();rCasa()});
 
 /* ---------- boot ---------- */
 let v0='hoy';try{v0=localStorage.getItem('mi2027view')||'hoy'}catch(e){}
-const VS=['hoy','semana','mes','habitos','lectura','metas','ciclo','gastos','ahorro'];if(VS.includes(location.hash.slice(1)))v0=location.hash.slice(1);
+const VS=['hoy','semana','mes','habitos','lectura','metas','casa','ciclo','gastos','ahorro'];if(VS.includes(location.hash.slice(1)))v0=location.hash.slice(1);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VS.includes(h))show(h)});
 show(v0);
 const lt=setTimeout(()=>{if(!loaded)$('status').textContent='No se pudieron cargar tus datos. Probá recargar la página.'},10000);
@@ -2274,7 +2372,7 @@ const lt=setTimeout(()=>{if(!loaded)$('status').textContent='No se pudieron carg
 (async()=>{
  db=await window.claude?.use?.('db');
  if(!db){clearTimeout(lt);$('status').textContent='Sin conexión a tus datos: lo que cargues no se va a guardar.';return}
- const cols=['days','goals','months','events','savings','wheel','config','books','clean'];let got=new Set();
+ const cols=['days','goals','months','events','savings','wheel','config','books','clean','casa'];let got=new Set();
  for(const c of cols){db.collection(c).onSnapshot(snap=>{
    const fresh={};for(const d of snap.docs)fresh[d.id]=JSON.parse(JSON.stringify(d.data()));
    for(const id of Object.keys(S[c]))if(pend[c+'/'+id])fresh[id]=S[c][id];
