@@ -1335,7 +1335,7 @@ section#lectura .ph{margin-bottom:0}
 .pelw .card.pels{display:flex;align-items:center;gap:18px;background:#B46A72!important;color:#fff}
 .pels b{display:block;font-size:15px;color:#fff!important}.pels small{color:#fff!important;opacity:.85;font-size:13px}
 .pelbig{font:italic 400 64px/1 "Instrument Serif",serif;color:#fff}
-.pelf{display:grid;grid-template-columns:minmax(0,2fr) 150px 120px auto auto;gap:8px;align-items:center;margin-bottom:10px}
+.pelf{display:grid;grid-template-columns:minmax(0,1fr) 160px auto auto;gap:8px;align-items:center;margin-bottom:10px}
 .pelst{display:flex;gap:0}
 .pelst button{border:0;background:none;padding:2px;font-size:22px;color:#d6dbe1;min-height:0;cursor:pointer}
 .pelst button.on{color:#B46A72}
@@ -1344,7 +1344,7 @@ section#lectura .ph{margin-bottom:0}
 .pelr b{display:block;font-weight:600;font-size:15px;overflow-wrap:anywhere}.pelr small{color:#6b7280;font-size:12px}
 .peld{font-size:12px;color:#6b7280;font-weight:600}
 .pelsr{color:#B46A72;font-size:14px;letter-spacing:1px}.pelsr i{font-style:normal;color:#d6dbe1}
-@media(max-width:700px){.pelw{grid-template-columns:1fr}.pelf{grid-template-columns:1fr 1fr}.pelf #pelt{grid-column:1/-1}.pelf .btn{grid-column:1/-1;justify-content:center}.pelst{grid-column:1/-1;justify-content:center}.pelst button{font-size:30px;padding:2px 6px}.hbh h2{font-size:22px}}
+@media(max-width:700px){.pelw{grid-template-columns:1fr}.pelf{grid-template-columns:1fr 1fr}.pelf #pelt,.pelf #peld{grid-column:1/-1}.pelf .btn{grid-column:1/-1;justify-content:center}.pelst{grid-column:1/-1;justify-content:center}.pelst button{font-size:30px;padding:2px 6px}.hbh h2{font-size:22px}}
 .pelx{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 #pel .pelx .btn{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;font-weight:500!important}
 #pel .pelsg .btn{justify-content:center}
@@ -1776,12 +1776,12 @@ function rPelis(){const el=$('pel');if(!el||el.contains(document.activeElement)&
  const P=S.config.pelis||{list:[]},L=[...(P.list||[])].map((p,i)=>({...p,i})).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
  const mo=MES[T0().getMonth()],mk=key(T0()).slice(0,7),nm=L.filter(p=>(p.d||'').startsWith(mk)).length,st=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
  el.innerHTML=`<div class="pelw"><div class="card pels"><div class="pelbig">${L.length}</div><div><b>${L.length===1?'peli vista':'pelis vistas'} en 2027</b><small>${nm} en ${mo}</small></div></div>
- <div class="card"><form class="pelf" id="pelf"><input type="text" id="pelt" list="pelcat" autocomplete="off" placeholder="Buscá o escribí la peli" aria-label="Peli" required><input type="date" id="peld" min="2027-01-01" value="${key(T0())}" aria-label="Fecha"><select id="pelw2" aria-label="Dónde"><option>En casa</option><option>Cine</option></select><span class="pelst" id="pelst">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=pelR?'on':''}" aria-label="${n} estrellas">★</button>`).join('')}</span><button class="btn">Agregar</button></form>
- <div class="pelx"><button type="button" class="btn ghost" id="pelluck">🎲 ¿Qué vemos hoy?</button><a class="btn ghost" href="https://claude.ai/artifact/N9pTggngP71AdU2fDYjau3" target="_blank" rel="noopener">Nuestra lista de pelis ↗</a></div><div id="pelsug"></div><div class="pell">${L.length?L.map(p=>`<div class="pelr"><span class="peld">${p.d?p.d.slice(8,10)+'/'+p.d.slice(5,7):''}</span><div><b>${esc(p.t)}</b><small>${[p.y,p.dr,p.w].filter(Boolean).map(esc).join(' · ')}</small></div><span class="pelsr">${p.r?st(p.r):''}</span><button class="icon peldel" data-i="${p.i}" aria-label="Borrar">×</button></div>`).join(''):'<p class="lbl" style="padding:6px 2px">Todavía no anotaste pelis.</p>'}</div></div></div>`;
+ <div class="card"><form class="pelf" id="pelf"><input type="text" id="pelt" list="pelcat" autocomplete="off" placeholder="Buscá o escribí la peli" aria-label="Peli" required><input type="date" id="peld" min="2027-01-01" value="${key(T0())}" aria-label="Fecha"><span class="pelst" id="pelst">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=pelR?'on':''}" aria-label="${n} estrellas">★</button>`).join('')}</span><button class="btn">Agregar</button></form>
+ <div class="pell">${L.length?L.map(p=>`<div class="pelr"><span class="peld">${p.d?p.d.slice(8,10)+'/'+p.d.slice(5,7):''}</span><div><b>${esc(p.t)}</b><small>${[p.y,p.dr,p.w].filter(Boolean).map(esc).join(' · ')}</small></div><span class="pelsr">${p.r?st(p.r):''}</span><button class="icon peldel" data-i="${p.i}" aria-label="Borrar">×</button></div>`).join(''):'<p class="lbl" style="padding:6px 2px">Todavía no anotaste pelis.</p>'}</div></div></div>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#pelst button');if(b){pelR=+b.dataset.n===pelR?0:+b.dataset.n;document.querySelectorAll('#pelst button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=pelR));return}
  const d=e.target.closest('.peldel');if(d&&loaded){const P=S.config.pelis||{list:[]};P.list.splice(+d.dataset.i,1);S.config.pelis=P;save('config','pelis',0);rPelis()}});
-document.addEventListener('submit',e=>{if(e.target.id!=='pelf')return;e.preventDefault();if(!loaded)return;const t=$('pelt').value.trim();if(!t)return;const P=S.config.pelis||{list:[]};P.list=P.list||[];const c=PCAT.find(x=>x[0].toLowerCase()===t.toLowerCase());P.list.push({t:c?c[0]:t,y:c?c[1]:'',dr:c?c[2]:'',d:$('peld').value,w:$('pelw2').value,r:pelR});S.config.pelis=P;pelR=0;save('config','pelis',0);$('pelt').value='';$('pelt').blur();rPelis()});
+document.addEventListener('submit',e=>{if(e.target.id!=='pelf')return;e.preventDefault();if(!loaded)return;const t=$('pelt').value.trim();if(!t)return;const P=S.config.pelis||{list:[]};P.list=P.list||[];const c=PCAT.find(x=>x[0].toLowerCase()===t.toLowerCase());P.list.push({t:c?c[0]:t,y:c?c[1]:'',dr:c?c[2]:'',d:$('peld').value,w:'',r:pelR});S.config.pelis=P;pelR=0;save('config','pelis',0);$('pelt').value='';$('pelt').blur();rPelis()});
 function rLectura(){
  if(document.activeElement?.closest('#lec'))return;
  const all=Object.entries(S.books).filter(([,b])=>b),cur=all.filter(([,b])=>b.status!=='leido').sort((a,b)=>(b[1].start||'').localeCompare(a[1].start||'')),read=all.filter(([,b])=>b.status==='leido').sort((a,b)=>(b[1].end||'').localeCompare(a[1].end||''));
