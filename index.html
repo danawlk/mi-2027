@@ -2289,7 +2289,7 @@ const lt=setTimeout(()=>{if(!loaded)$('status').textContent='No se pudieron carg
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}))</script>
 <script>(()=>{const a=document.querySelector('aside'),h=document.getElementById('hamb');h.onclick=()=>a.classList.toggle('open');document.getElementById('nav').addEventListener('click',e=>{if(e.target.closest('button'))a.classList.remove('open')});const lab=()=>{const b=document.querySelector('#nav button[aria-current=true]');document.getElementById('hambl').textContent=b?b.textContent.trim():'Menú'};new MutationObserver(lab).observe(document.getElementById('nav'),{subtree:true,attributes:true});lab()})()</script>
 </body>
 </html>
