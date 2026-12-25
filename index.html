@@ -1309,6 +1309,23 @@ aside{position:absolute!important;top:12px!important}
  .ch:has(#cmp)>b{flex:1;min-width:0!important}
  aside.open nav .grp{display:none}
 }
+.wl{display:none}
+@media(max-width:700px){
+ .wvcard{display:none!important}
+ .wl{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+ .wld{background:#f3f4f6;border-radius:18px;padding:12px}
+ .wld.today{background:#fbe5ea}
+ .wlh{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:2px 4px 8px;min-height:0;color:#2D3A47}
+ .wlh b{font-size:15px;text-transform:capitalize;font-weight:600}
+ .wlh span{font-size:12px;color:#6b7280}
+ .wld .hag{display:flex;flex-direction:column;gap:6px}
+ .wld .hai b,.wld .hai a{white-space:normal!important}
+ #mlist .hai.wk,#wvl .hai.wk{display:none}
+ .wlt{font:600 20px/1 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:18px 0 4px;color:#2D3A47}
+ .hdots{grid-template-columns:repeat(var(--n),34px)!important;gap:7px!important;overflow-x:auto;padding:4px 3px 6px;scrollbar-width:none}
+ .hdots::-webkit-scrollbar{display:none}
+ .hdots .hd{width:34px!important;height:34px!important;max-width:none!important;border-width:2px!important}
+}
 </style>
 </head>
 <body>
@@ -1356,14 +1373,14 @@ aside{position:absolute!important;top:12px!important}
 
  <section id="semana" hidden>
   <div class="ph"><div><div class="kick" id="wkick">SEMANA</div><h1 id="wtitle"></h1></div><div class="tools"><button class="icon" id="wprev" aria-label="Semana anterior">‹</button><button class="btn ghost" id="wtoday">Esta semana</button><button class="icon" id="wnext" aria-label="Semana siguiente">›</button></div></div>
-  <div id="qaw"></div><div class="card wvcard"><div class="wv" id="wv"></div></div>
+  <div id="qaw"></div><div class="card wvcard"><div class="wv" id="wv"></div></div><div id="wvl" class="wl"></div>
   <div class="card" style="margin-top:16px"><div class="ch"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 21h16M7 21V11l5-7 5 7v10M10 21v-5h4v5"/></svg></div><div style="flex:1"><h3>Limpieza</h3></div><span class="lbl" id="ccnt"></span></div><div id="clean"></div></div>
  </section>
 
  <section id="mes" hidden>
   <div class="ph"><div><div class="kick">MI 2027 · MES</div><h1 id="mtitle"></h1></div><div class="tools"><button class="icon" id="mprev" aria-label="Mes anterior">‹</button><button class="icon" id="mnext" aria-label="Mes siguiente">›</button></div></div>
   <div id="qam"></div>
-  <div class="cal mcal" id="cal"></div>
+  <div class="cal mcal" id="cal"></div><div id="mlist" class="wl"></div>
   <div hidden><div id="hitos"></div><span id="hitosl"></span><form id="addh"><input id="newh"></form><div id="evs"></div></div>
  </section>
 
@@ -1662,8 +1679,11 @@ function rSemana(){
  const msg=!mcp?(gcFail||'Conectando con Google Calendar…'):gcFail||(Object.values(GC).some(r=>r.loading)?'Leyendo tu Google Calendar…':'');
  if(!$('qaw').firstChild)$('qaw').innerHTML=qaddHTML('qa-w');
  $('wv').innerHTML=(msg?`<p class="lbl" style="grid-column:1/-1;margin:0 0 8px">${msg}</p>`:'')+head+ad+grid;
+ $('wvl').innerHTML=ks.map(k=>{const dt=parse(k),w=workOf(k);return `<div class="wld${k===tk?' today':''}"><button class="wlh" data-k="${k}"><b>${DIA[dt.getDay()].slice(0,3)} ${dt.getDate()}</b><span>${w.off?'🪼 Día libre':'🪿 '+w.from.replace(/^0/,'')+' a '+w.to.replace(/^0/,'')}</span></button><div class="hag">${agendaList(k)}</div></div>`}).join('');
  rClean(ks);
 }
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('.wlh');if(!b)return;cur=b.dataset.k;show('hoy')});
+$('wvl').addEventListener('click',e=>{const b=e.target.closest('.wlh');if(!b)return;cur=b.dataset.k;show('hoy')});
 $('wv').addEventListener('click',e=>{const b=e.target.closest('.wvh');if(!b)return;cur=b.dataset.k;show('hoy')});
 $('wprev').onclick=()=>{if(key(wk)<='2026-12-28')return;wk=addD(wk,-7);rSemana()};$('wnext').onclick=()=>{wk=addD(wk,7);rSemana()};$('wtoday').onclick=()=>{wk=monday(T0());rSemana()};
 
@@ -1776,6 +1796,7 @@ function rMes(){
   const n=d?.tasks?.length||0;
   h+=`<button class="cell${dt.getMonth()!==mon.getMonth()?' out':''}${k===tk?' today':''}" data-k="${k}" aria-label="${dt.getDate()} de ${MES[dt.getMonth()]}"><b>${dt.getDate()}</b>${(()=>{const w=workOf(k);return w.off?'<span class="mw off">Día libre</span>':`<span class="mw">Día laboral <small>${w.from.replace(/^0/,'')}–${w.to.replace(/^0/,'')}</small></span>`})()}${ownEv(k).map(e=>`<span class="ev own" style="--ec:${e.col}" title="${esc(e.t)}${e.allday?'':' · '+e.s.slice(11,16)}">${esc(e.t)}</span>`).join('')}${mcp?(()=>{const g=gEvents(k).filter(e=>!e.rec);return g.slice(0,3).map(e=>`<span class="ev g${e.col?' own':''}"${e.col?` style="--ec:${e.col}"`:''}>${e.allday?'':`<small>${e.s.slice(11,16).replace(/^0/,'')}</small> `}${esc(e.t)}</span>`).join('')+(g.length>3?`<span class="lbl" style="font-size:10px">+${g.length-3} más</span>`:'')})():''}${n?`<span class="dots">${'<i></i>'.repeat(Math.min(n,4))}</span>`:''}</button>`}
  $('cal').innerHTML=h;
+ {const mo0=new Date(mon.getFullYear(),mon.getMonth(),1),nd=new Date(mon.getFullYear(),mon.getMonth()+1,0).getDate();let L='';for(let d=1;d<=nd;d++){const dt=new Date(mo0.getFullYear(),mo0.getMonth(),d),k=key(dt);if(k<'2027-01-01')continue;const ev=allEv(k).filter(e=>!(e.rec&&/descanso/i.test(e.t)));if(!ev.length)continue;L+=`<div class="wld${k===tk?' today':''}"><button class="wlh" data-k="${k}"><b>${DIA[dt.getDay()].slice(0,3)} ${d}</b><span>${workOf(k).off?'🪼 Día libre':''}</span></button><div class="hag">${agendaList(k)}</div></div>`}$('mlist').innerHTML=L?`<h3 class="wlt">En ${MES[mon.getMonth()]}</h3>`+L:''}
  const m=S.months[mid()]||{items:[]};
  $('hitos').innerHTML=m.items.map((it,i)=>`<label class="task${it.done?' done':''}"><input type="checkbox" class="hchk" data-m="${mid()}" data-i="${i}" ${it.done?'checked':''}><span class="t" style="padding:8px 2px">${esc(it.t)}</span><button class="icon hdel" type="button" data-m="${mid()}" data-i="${i}" aria-label="Borrar">×</button></label>`).join('');
  $('hitosl').innerHTML=m.items.length?`<b>${m.items.filter(x=>x.done).length}</b> de ${m.items.length}`:'';
@@ -2197,7 +2218,7 @@ $('work').addEventListener('click',e=>{if(e.target.closest('#wtog')){wOpen=!wOpe
 $('work').addEventListener('change',e=>{if(!loaded)return;const t=e.target;if(t.id!=='wfrom'&&t.id!=='wto')return;const w=workOf(cur);setWork({from:$('wfrom').value||w.from,to:$('wto').value||w.to,...(w.fer?{fer:true}:{})});rHoy()});
 
 function rMe(){const g=Object.values(S.goals).filter(Boolean);const p=g.length?Math.round(g.reduce((a,x)=>a+(+x.progress||0),0)/g.length):0;$('melv').textContent=`${p}% de mis metas`;$('mebar').style.width=p+'%'}
-function render(){rMe();({hoy:rHoy,semana:rSemana,mes:rMes,habitos:rHabitos,lectura:rLectura,ciclo:rCiclo,metas:rMetas,ahorro:rAhorro,gastos:rGastos})[view]()}
+function render(){rMe();({hoy:rHoy,semana:rSemana,mes:rMes,habitos:rHabitos,lectura:rLectura,ciclo:rCiclo,metas:rMetas,ahorro:rAhorro,gastos:rGastos})[view]();if(innerWidth<=700)requestAnimationFrame(()=>document.querySelectorAll('.hdots').forEach(d=>{if(d.dataset.sc)return;const t=d.querySelector('.tdy');if(t){d.dataset.sc=1;d.scrollLeft=Math.max(0,t.offsetLeft-d.clientWidth/2)}}))}
 
 
 /* ---------- boot ---------- */
