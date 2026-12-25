@@ -1243,6 +1243,7 @@ aside{position:absolute!important;top:12px!important}
 }
 
 /* ---- celular (versión web) ---- */
+#hamb{display:none}
 @media(max-width:700px){
  .gxadd,.gxnc{display:flex!important;flex-wrap:wrap;gap:8px;padding:4px 16px 16px!important}
  .gxadd>*,.gxnc>*{flex:1 1 40%!important;min-width:0!important;width:auto!important;max-width:none!important;grid-column:auto!important}
@@ -1272,6 +1273,41 @@ aside{position:absolute!important;top:12px!important}
  .mt td.n{position:sticky;left:0;z-index:2;background:#f3f4f6;font-size:13px!important;padding-right:8px!important;max-width:110px;overflow:hidden;text-overflow:ellipsis}
  .mt th:first-child{position:sticky;left:0;z-index:2;background:#f3f4f6}
  .mt td.k{display:none}
+ #gastos .card{padding-left:14px!important;padding-right:14px!important}
+ .gxm{grid-template-columns:42px minmax(0,1fr) auto!important;gap:4px 10px!important;padding:10px 0!important}
+ .gxm b{overflow-wrap:anywhere}
+ .gxm .gxa{grid-column:3;justify-self:end}
+ .gxm>div b{font-size:14px}
+ .gxr{grid-template-columns:minmax(0,1fr) auto auto!important;padding:8px 4px!important;gap:4px 8px!important}
+ .gxr .sbar{grid-column:1/-1;grid-row:2}
+ .gxcu{padding:0 4px 8px!important}
+ .gxg h4{margin:10px 4px 4px!important}
+ .gsum2{flex-direction:column;align-items:stretch!important;gap:10px!important}
+ .gsn{display:flex;flex-wrap:wrap;gap:6px 14px}
+ .gxsue{flex-basis:100%}
+ .horf input[type=number]{grid-column:1/-1}
+ .horf input[type=text]{grid-column:1/-1}
+ .horf button{justify-content:center}
+ input[type=month],input[type=date]{padding-left:12px!important;padding-right:10px!important}
+ .horf input[type=date]{grid-column:1/-1}
+ #hamb{display:none}
+ aside{justify-content:space-between!important;align-items:center!important;flex-wrap:wrap!important;border-radius:26px!important;padding:8px 8px 8px 18px!important}
+ aside .brand{display:flex!important}
+ #hamb{display:inline-flex;align-items:center;gap:8px;border:0;background:#2D3A47;color:#fff;border-radius:999px;padding:9px 16px;font:500 14px "Inter Tight",sans-serif;min-height:0}
+ #hamb i{display:block;width:16px;height:2px;background:#fff;border-radius:2px;box-shadow:0 -5px 0 #fff,0 5px 0 #fff}
+ aside.open #hamb i{box-shadow:none;transform:rotate(45deg)}
+ aside.open #hamb i::after{content:"";display:block;width:16px;height:2px;background:#fff;transform:rotate(-90deg)}
+ aside nav{display:none!important}
+ aside.open nav{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;flex-basis:100%;margin:10px 0 4px!important;overflow:visible!important}
+ aside.open nav button{justify-content:center;padding:13px 10px!important;font-size:15px!important;border-radius:16px!important;background:#fff!important;color:#2D3A47!important}
+ aside.open nav button[aria-current=true]{background:#B46A72!important;color:#fff!important}
+ aside .brand>div{display:block!important;width:auto!important;height:auto!important}
+ aside .brand b{display:block!important}
+ aside .brand small,aside .brand .logo{display:none!important}
+ .ch:has(#cmp){flex-wrap:wrap!important}
+ .ch:has(#cmp)>div:not(.ic){flex-basis:100%!important}
+ .ch:has(#cmp)>b{flex:1;min-width:0!important}
+ aside.open nav .grp{display:none}
 }
 </style>
 </head>
@@ -1280,6 +1316,7 @@ aside{position:absolute!important;top:12px!important}
 <aside>
  <div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 4 3 6 7 7-4 1-6 3-7 8-1-5-3-7-7-8 4-1 6-3 7-7z"/></svg></div><div><b>Mi <em>2027</em></b><small>Agenda y metas</small></div></div>
  <div class="me"><div class="av"></div><div style="flex:1"><b>Dana</b><small id="melv">0% de mis metas</small><div class="mebar"><i id="mebar" style="width:0%"></i></div></div></div>
+ <button id="hamb" type="button" aria-label="Menú"><i></i><span id="hambl">Menú</span></button>
  <nav id="nav">
   <div class="grp">PLAN</div>
   <button data-v="hoy" title="Hoy"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>Hoy</button><button data-v="semana" title="Semana"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semana</button><button data-v="mes" title="Mes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 13h2M12 13h2M16 13h2M8 17h2M12 17h2"/></svg>Mes</button>
@@ -2185,5 +2222,6 @@ const lt=setTimeout(()=>{if(!loaded)$('status').textContent='No se pudieron carg
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+<script>(()=>{const a=document.querySelector('aside'),h=document.getElementById('hamb');h.onclick=()=>a.classList.toggle('open');document.getElementById('nav').addEventListener('click',e=>{if(e.target.closest('button'))a.classList.remove('open')});const lab=()=>{const b=document.querySelector('#nav button[aria-current=true]');document.getElementById('hambl').textContent=b?b.textContent.trim():'Menú'};new MutationObserver(lab).observe(document.getElementById('nav'),{subtree:true,attributes:true});lab()})()</script>
 </body>
 </html>
