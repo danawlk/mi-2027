@@ -1450,6 +1450,17 @@ section#lectura .ph{margin-bottom:0}
 #journal .jwd i{display:flex;justify-content:center;gap:2px;flex-wrap:wrap;min-height:8px}#journal .jwd i em{display:block;width:6px;height:6px;border-radius:50%}
 #journal .jwd .jpre{opacity:.35}
 .hc[aria-pressed=true]{background:var(--hc)!important;border-color:var(--hc)!important;color:#fff!important}.hc[aria-pressed=true] .i{color:#fff!important}
+
+.yrow{display:flex;gap:6px}
+.ydl{display:grid;grid-template-rows:repeat(7,1fr);gap:3px;font:500 9px "Inter Tight",sans-serif;color:#6b7480;flex:none;width:10px}
+.ydl span{display:flex;align-items:center}
+.yrow .yg{flex:1}
+.ym{margin-left:16px}
+.yg i.yk{cursor:pointer}
+.yg i[style*="--yc"]{background:var(--yc)!important}
+.yg i.ysl{box-shadow:0 0 0 2px #2D3A47!important}
+.yinfo{margin:12px 0 0;font:400 13px "Inter Tight",sans-serif;color:#6b7480;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:28px}
+.ygo{background:none;border:0;font:600 13px "Inter Tight",sans-serif;color:#B46A72;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -1727,13 +1738,15 @@ document.addEventListener('submit',e=>{if(e.target.id!=='entf')return;e.preventD
 document.addEventListener('click',e=>{const b=e.target.closest('.entx');if(!b||!loaded)return;const L=[...ENT()],i=L.findIndex(x=>x.id===b.dataset.id),old=L.splice(i,1)[0];setENT(L);render();toast('Entreno borrado',()=>{L.splice(i,0,old);setENT(L);render()})});
 /* ---------- AÑO DE HÁBITOS ---------- */
 let hyr='all';
+let ysel=null;
+function yInfo(k){const d=S.days[k]||{},H=habits(),on=H.filter(h=>d[h.id]).map(h=>h.name),dt=parse(k);return `${DIA[dt.getDay()][0].toUpperCase()+DIA[dt.getDay()].slice(1)} ${dt.getDate()} de ${MES[dt.getMonth()]} · ${on.length?on.join(', '):'sin hábitos'}`}
 function yearHTML(){const H=habits(),tk=key(T0()),st=monday(new Date(2027,0,1)),sel=H.find(h=>h.id===hyr),selJ=H.indexOf(sel);
  let cells='';for(let w=0;w<53;w++){cells+='<div class="ywc">';for(let i=0;i<7;i++){const dt=addD(st,w*7+i),k=key(dt);if(dt.getFullYear()!==2027){cells+='<i class="yx"></i>';continue}
-  const d=S.days[k]||{};let st2='';if(sel){if(d[sel.id])st2=`--yc:${hcol(sel,selJ)}`}else{const n=H.filter(h=>d[h.id]).length;if(n)st2=`--yc:color-mix(in srgb,#5d6a2e ${Math.round(25+75*n/H.length)}%,#eef0d2)`}
-  cells+=`<i class="${k>tk?'yf':''}${k===tk?' ytd':''}" style="${st2}" title="${dt.getDate()} de ${MES[dt.getMonth()]}"></i>`}cells+='</div>'}
+  const d=S.days[k]||{};let st2='';if(sel){if(d[sel.id])st2=`--yc:${hcol(sel,selJ)}`}else{const on=H.map((h,j)=>hcol(h,j)).filter((c,j)=>d[H[j].id]);if(on.length)st2=`--yc:${on.length===1?on[0]:`linear-gradient(90deg,${on.map((c,i)=>`${c} ${(i*100/on.length).toFixed(1)}% ${((i+1)*100/on.length).toFixed(1)}%`).join(',')})`}`}
+  cells+=`<i class="${k>tk?'yf':'yk'}${k===tk?' ytd':''}${k===ysel?' ysl':''}" data-k="${k}" style="${st2}" title="${esc(yInfo(k))}"></i>`}cells+='</div>'}
  const ml=MES.map((m,i)=>{const w=Math.floor((new Date(2027,i,1)-st)/(7*864e5));return `<span style="grid-column:${w+1}">${m.slice(0,3)}</span>`}).join('');
- return `<div class="glist yearc"><div class="hlh"><h3>2027 completo</h3><div class="ych"><button class="ychip${hyr==='all'?' on':''}" data-h="all">Todos</button>${H.map((h,j)=>`<button class="ychip${hyr===h.id?' on':''}" data-h="${esc(h.id)}" style="--hc:${hcol(h,j)}">${esc(h.name)}</button>`).join('')}</div></div><div class="ywrap"><div class="ym">${ml}</div><div class="yg">${cells}</div></div></div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('.ychip');if(!b)return;hyr=b.dataset.h;rHabitos()});
+ return `<div class="glist yearc"><div class="hlh"><h3>2027 completo</h3><div class="ych"><button class="ychip${hyr==='all'?' on':''}" data-h="all">Todos</button>${H.map((h,j)=>`<button class="ychip${hyr===h.id?' on':''}" data-h="${esc(h.id)}" style="--hc:${hcol(h,j)}">${esc(h.name)}</button>`).join('')}</div></div><div class="ywrap"><div class="ym">${ml}</div><div class="yrow"><div class="ydl">${L7.map(l=>`<span>${l}</span>`).join('')}</div><div class="yg">${cells}</div></div><p class="yinfo">${ysel?esc(yInfo(ysel))+` <button class="ygo" data-k="${ysel}">Abrir en Hoy ›</button>`:'Tocá un día para ver qué hábitos hiciste.'}</p></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.ychip');if(b){hyr=b.dataset.h;rHabitos();return}const g=e.target.closest('.ygo');if(g){cur=g.dataset.k;show('hoy');return}const c=e.target.closest('.yg i.yk');if(c){ysel=ysel===c.dataset.k?null:c.dataset.k;rHabitos()}});
 /* ---------- EVENTOS PROPIOS ---------- */
 const ECAT={salud:['Salud','🐰','#c4848a'],gym:['Gimnasio','🐌','#8a9a4a'],facu:['Facultad','🐢','#5f8a72'],trabajo:['Trabajo','🪿','#5d6a2e'],descanso:['Descanso','🐋','#6f97a3'],libre:['Vacaciones y feriados','🪼','#d98a6c'],cumple:['Cumple','🐞','#c9705a'],zarina:['Zarina','🦭','#9a8468'],familia:['Familia','🐸','#b5835a'],amigos:['Amigos','🐡','#7a6f9a'],boda:['Casamiento','🕊️','#c4a35a'],aniv:['Aniversario','🌷','#d0829a'],aniva:['Aniversario','🌹','#a83f5e'],belleza:['Belleza','🦋','#a98aa8'],tramite:['Trámite','🦔','#8a6248'],otro:['Otro','🌿','#7d8a5a']};
 const EKW=[[/dentist|odont|ortodonc|an[aá]lisis|laboratorio|psic[oó]l|terapia|gine|m[eé]dic|doctor|cl[ií]nic|turno|control|nutri|kinesi/,'salud'],[/gym|gimnasio|pilates|yoga|entren/,'gym'],
