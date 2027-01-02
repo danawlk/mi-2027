@@ -2304,7 +2304,7 @@ document.addEventListener('click',e=>{const q=e.target.closest('.gxq:not(.gq)');
 document.addEventListener('submit',e=>{if(!mcp)return;
  if(e.target.id==='gxncf'){e.preventDefault();const n=$('gxnn').value.trim();if(!n)return;const B=GX.base;
   gdo(async()=>{const r=await gget("'Configuración'!A7:A26");let i=0;while(i<20&&r[i]&&r[i][0])i++;if(i>=20)throw new Error('La planilla admite hasta 20 categorías');await gput(`'Configuración'!A${7+i}:D${7+i}`,[[n,$('gxng').value,$('gxnt').value,+$('gxnb').value||0]])},'Categoría agregada')}
- if(e.target.id==='gxndf'){e.preventDefault();const n=$('gxdn').value.trim(),q=+$('gxdq').value,v=+$('gxdv').value,mm=$('gxdm').value;if(!n||!q||!v||!mm||window._gxdb)return;if(GX.base?.de.some(x=>x.r[0].toLowerCase()===n.toLowerCase())){toast('Ya hay una deuda con ese nombre');return}window._gxdb=1;e.target.querySelector('button')?.setAttribute('disabled','');
+ if(e.target.id==='gxndf'){e.preventDefault();const n=$('gxdn').value.trim(),q=+$('gxdq').value,v=+$('gxdv').value,mm=$('gxdm').value;if(!n||!q||!v||!mm||window._gxdb)return;if(GX.base?.de.some(x=>x.r[0].toLowerCase()===n.toLowerCase())){toast('Ya hay una deuda con ese nombre');return}window._gxdb=1;document.activeElement?.blur();
   gdo(async()=>{try{const [a,c]=await Promise.all([gget('Deudas!A4:A8'),gget('Deudas!A12:A400')]);let i=0;while(i<5&&a[i]&&a[i][0])i++;
    let j=c.length;while(j>0&&!(c[j-1]&&c[j-1][0]))j--;
    let y=+mm.slice(0,4),mo=+mm.slice(5,7);const rows=[];for(let k=1;k<=q;k++){rows.push([n,k,`=DATE(${y};${mo};1)`,v,'No']);mo++;if(mo>12){mo=1;y++}}
