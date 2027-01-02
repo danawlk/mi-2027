@@ -1356,24 +1356,8 @@ section#lectura .ph{margin-bottom:0}
 .pelsg span{font-size:12px;color:#6b7280}
 @media(max-width:700px){.pelx .btn{flex:1;justify-content:center}.pelsg{grid-template-columns:1fr auto}.pelsg>div{grid-column:1/-1}}
 
-#hpasos{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
-#hpasos:empty{display:none}
-.hps{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e7e9ee;border-radius:14px;padding:0 6px 0 14px;height:46px}
-.hps span{font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#2D3A47}
-.hps input{width:110px;border:0!important;background:none!important;box-shadow:none!important;height:auto!important;font:italic 400 24px/1 "Instrument Serif",serif;color:#2D3A47;padding:0 6px;outline:0;-moz-appearance:textfield}
-.hps input::-webkit-outer-spin-button,.hps input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.hpst{font:400 13px "Inter Tight",sans-serif;color:#6b7480}.hpst b{font:italic 400 20px "Instrument Serif",serif;color:#2D3A47}
 
-#hpas .pz{background:#fff;border:1px solid #e7e9ee;border-radius:20px;padding:20px}
-#hpas .pz-n{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-#hpas .pz-n i{display:block;font:italic 400 34px/1 "Instrument Serif",serif;color:#2D3A47}
-#hpas .pz-n small{display:block;margin-top:6px;font:400 13px "Inter Tight",sans-serif;color:#6b7480}
-#hpas .pz-b{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;height:150px;margin-top:22px;align-items:end}
-#hpas .pz-c{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
-#hpas .pz-bar{width:100%;max-width:34px;min-height:3px;background:#A8B58A;border-radius:8px 8px 3px 3px}
-#hpas .pz-v{font:500 11px "Inter Tight",sans-serif;color:#2D3A47}
-#hpas .pz-c small{font:500 11px "Inter Tight",sans-serif;color:#6b7480;text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:700px){#hpas .pz-n{grid-template-columns:1fr 1fr;row-gap:18px}#hpas .pz-b{gap:4px}#hpas .pz-v{font-size:9px}#hpas .pz-c small{font-size:9px}}
+.yg i[style*="--yc"]{background:var(--yc)!important;outline-color:transparent}
 </style>
 </head>
 <body>
@@ -1407,7 +1391,7 @@ section#lectura .ph{margin-bottom:0}
    <h2 class="hx-t">¿Cómo me siento?</h2><div class="moods2" id="moods"></div><p class="hx-ml lbl" id="moodl"></p>
    <div class="hx-2 hx-2b">
     <div><div class="hx-sub"><h3>Agua</h3><span class="lbl" id="waterl"></span></div><div class="drops" id="drops"></div></div>
-    <div><div class="hx-sub"><h3>Hábitos de hoy</h3><span class="lbl" id="habl"></span></div><div class="hchips" id="hchips"></div><div id="hpasos"></div></div>
+    <div><div class="hx-sub"><h3>Hábitos de hoy</h3><span class="lbl" id="habl"></span></div><div class="hchips" id="hchips"></div></div>
    </div>
   </div>
   <div class="hx-sec hx-3">
@@ -1436,7 +1420,6 @@ section#lectura .ph{margin-bottom:0}
   <div class="ph"><div><h1>Hábitos <em>2027</em></h1></div><div class="tools"><button class="btn" id="nhb">Nuevo hábito</button></div></div>
   <div id="hsum"></div>
   <div id="heats"></div>
-  <div id="hpas"></div>
  </section>
 
  <section id="lectura" hidden>
@@ -1604,11 +1587,10 @@ function rHoy(){
  const H2=habits(),hd=H2.filter(x=>d[x.id]).length;
  $('hchips').innerHTML=H2.map((x,j)=>`<button class="hc" data-h="${esc(x.id)}" aria-pressed="${!!d[x.id]}" style="--hc:${hcol(x,j)}">${hicon(x)}${esc(x.name)}</button>`).join('');
  $('habl').innerHTML=`<b>${hd}</b> de ${H2.length}`;
- {const el=$('hpasos'),cw=H2.find(x=>x.id==='steps'||/camin/i.test(x.name));if(!el.contains(document.activeElement)){const mk=cur.slice(0,7),tot=Object.entries(S.days).filter(([k,v])=>k.slice(0,7)===mk&&+v.pasos>0).reduce((a,[k,v])=>a+ +v.pasos,0);el.innerHTML=`<label class="hps"><span>Pasos</span><input type="number" inputmode="numeric" min="0" step="100" id="pasosi" value="${d.pasos||''}" placeholder="0"></label>${tot?`<span class="hpst"><b>${tot.toLocaleString('es-AR')}</b> en ${MES[dt.getMonth()]}</span>`:''}`}}
+
  $('ht').innerHTML=monthTracker(dt.getFullYear(),dt.getMonth());requestAnimationFrame(()=>{const w=document.querySelector('#ht .mt'),t=w&&w.querySelector('th.today');if(w&&t&&innerWidth<=700&&!w.dataset.sc){w.dataset.sc=1;w.scrollLeft=Math.max(0,t.offsetLeft-150)}});rHlec();rHcic();rHmeta();rHfecha();rCdown();
  need(monday(dt),addD(monday(dt),7));const [gy,gm,gd]=cur.split('-').map(Number);$('gopen').href=`https://calendar.google.com/calendar/r/day/${gy}/${gm}/${gd}`;$('gcal').innerHTML=agendaList(cur);{const t=`${MES[dt.getMonth()].toUpperCase()} 2027 <i>✿</i> ${DIA[dt.getDay()].toUpperCase()} ${dt.getDate()} <i>✿</i> `;$('hband').innerHTML=`<span>${t.repeat(8)}</span>`}rWork();{const w=workOf(cur),L=ownEv(cur).find(e=>/🪼/.test(e.t));$('hstatus').innerHTML=w.off?`<span class="hst off">🪼 ${L?esc(L.t.replace(/^🪼\s*/,'')):'Día libre'}</span>`:`<span class="hst">🪿 Trabajo ${w.from.replace(/^0/,'')} a ${w.to.replace(/^0/,'')}</span>`}
 }
-$('hpasos').addEventListener('change',e=>{if(!loaded||e.target.id!=='pasosi')return;const n=Math.max(0,Math.round(+e.target.value||0)),d=day(cur),cw=habits().find(x=>x.id==='steps'||/camin/i.test(x.name));d.pasos=n||0;if(cw&&n>0)d[cw.id]=true;save('days',cur);e.target.blur();rHoy()});
 $('note').addEventListener('input',e=>{if(!loaded)return;day(cur).note=e.target.value;save('days',cur)});
 $('drops').onclick=e=>{const b=e.target.closest('.drop');if(!b||!loaded)return;const d=day(cur),w=+b.dataset.w;d.water=d.water===w?w-1:w;save('days',cur);rHoy()};
 $('moods').onclick=e=>{const b=e.target.closest('.m2');if(!b||!loaded)return;const d=day(cur);d.mood=d.mood===b.dataset.m?'':b.dataset.m;save('days',cur);rHoy()};
@@ -1650,7 +1632,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.entx');if(!b||!
 let hyr='all';
 function yearHTML(){const H=habits(),tk=key(T0()),st=monday(new Date(2027,0,1)),sel=H.find(h=>h.id===hyr),selJ=H.indexOf(sel);
  let cells='';for(let w=0;w<53;w++){cells+='<div class="ywc">';for(let i=0;i<7;i++){const dt=addD(st,w*7+i),k=key(dt);if(dt.getFullYear()!==2027){cells+='<i class="yx"></i>';continue}
-  const d=S.days[k]||{};let st2='';if(sel){if(d[sel.id])st2=`background:${hcol(sel,selJ)}`}else{const n=H.filter(h=>d[h.id]).length;if(n)st2=`background:color-mix(in srgb,#5d6a2e ${Math.round(25+75*n/H.length)}%,#eef0d2)`}
+  const d=S.days[k]||{};let st2='';if(sel){if(d[sel.id])st2=`--yc:${hcol(sel,selJ)}`}else{const n=H.filter(h=>d[h.id]).length;if(n)st2=`--yc:color-mix(in srgb,#5d6a2e ${Math.round(25+75*n/H.length)}%,#eef0d2)`}
   cells+=`<i class="${k>tk?'yf':''}${k===tk?' ytd':''}" style="${st2}" title="${dt.getDate()} de ${MES[dt.getMonth()]}"></i>`}cells+='</div>'}
  const ml=MES.map((m,i)=>{const w=Math.floor((new Date(2027,i,1)-st)/(7*864e5));return `<span style="grid-column:${w+1}">${m.slice(0,3)}</span>`}).join('');
  return `<div class="glist yearc"><div class="hlh"><h3>2027 completo</h3><div class="ych"><button class="ychip${hyr==='all'?' on':''}" data-h="all">Todos</button>${H.map((h,j)=>`<button class="ychip${hyr===h.id?' on':''}" data-h="${esc(h.id)}" style="--hc:${hcol(h,j)}">${esc(h.name)}</button>`).join('')}</div></div><div class="ywrap"><div class="ym">${ml}</div><div class="yg">${cells}</div></div></div>`}
@@ -1897,12 +1879,6 @@ function pesoSync(){const P=pesoC(),ks=Object.keys(P.m||{}).filter(k=>+P.m[k]).s
  const lost=+(P.m[ks[0]]-P.m[ks[ks.length-1]]).toFixed(1),pct=Math.max(0,Math.min(100,Math.round(lost/(+P.target||15)*100)));
  const gid=Object.keys(S.goals).find(id=>S.goals[id]&&/kilo|peso/i.test(S.goals[id].title||''));if(!gid)return;const g=S.goals[gid];
  if(g.progress!==pct){g.progress=pct;if(pct>=100)g.status='Cumplida';else if(pct>0&&(g.status==='Por empezar'||!g.status||g.status==='Cumplida'))g.status='En curso';save('goals',gid,500)}}
-function rPasos(){const E=Object.entries(S.days).filter(([k,v])=>k>='2027-01-01'&&k<'2028-01-01'&&+v.pasos>0);const el=$('hpas');
- const tot=E.reduce((a,[,v])=>a+ +v.pasos,0),n=E.length,avg=n?Math.round(tot/n):0,best=E.reduce((b,e)=>!b||+e[1].pasos>+b[1].pasos?e:b,null);
- const pm=Array.from({length:12},(_,m)=>E.filter(([k])=>+k.slice(5,7)===m+1).reduce((a,[,v])=>a+ +v.pasos,0)),mx=Math.max(1,...pm);
- const f=x=>x.toLocaleString('es-AR');
- el.innerHTML=`<div class="hbh"><h2>Pasos 2027</h2></div><div class="pz"><div class="pz-n"><div><i>${f(tot)}</i><small>en el año</small></div><div><i>${f(avg)}</i><small>promedio por día</small></div><div><i>${best?f(+best[1].pasos):'0'}</i><small>${best?`mejor día · ${parse(best[0]).getDate()} ${MES[parse(best[0]).getMonth()].slice(0,3)}`:'mejor día'}</small></div><div><i>${n}</i><small>días cargados</small></div></div>
- <div class="pz-b">${pm.map((v,m)=>`<div class="pz-c" title="${f(v)}"><span class="pz-v">${v?(v>=1000?Math.round(v/1000)+'k':v):''}</span><span class="pz-bar" style="height:${Math.round(v/mx*100)}%"></span><small>${MES[m].slice(0,3)}</small></div>`).join('')}</div></div>`}
 function rHabitos(){
  const H=habits(),y=hmo.getFullYear(),mo=hmo.getMonth(),nd=new Date(y,mo+1,0).getDate(),tk=key(T0());
  const days=Array.from({length:nd},(_,i)=>new Date(y,mo,i+1)),past=days.filter(d=>key(d)<=tk).length;
@@ -2289,7 +2265,7 @@ $('work').addEventListener('click',e=>{if(e.target.closest('#wtog')){wOpen=!wOpe
 $('work').addEventListener('change',e=>{if(!loaded)return;const t=e.target;if(t.id!=='wfrom'&&t.id!=='wto')return;const w=workOf(cur);setWork({from:$('wfrom').value||w.from,to:$('wto').value||w.to,...(w.fer?{fer:true}:{})});rHoy()});
 
 function rMe(){const g=Object.values(S.goals).filter(Boolean);const p=g.length?Math.round(g.reduce((a,x)=>a+(+x.progress||0),0)/g.length):0;$('melv').textContent=`${p}% de mis metas`;$('mebar').style.width=p+'%'}
-function render(){rMe();({hoy:rHoy,semana:rSemana,mes:rMes,habitos:()=>{rHabitos();rPasos()},lectura:rLectura,ciclo:rCiclo,metas:rMetas,ahorro:rAhorro,gastos:rGastos})[view]();if(innerWidth<=700)requestAnimationFrame(()=>document.querySelectorAll('.hdots').forEach(d=>{if(d.dataset.sc)return;const t=d.querySelector('.tdy');if(t){d.dataset.sc=1;d.scrollLeft=Math.max(0,t.offsetLeft-d.clientWidth/2)}}))}
+function render(){rMe();({hoy:rHoy,semana:rSemana,mes:rMes,habitos:rHabitos,lectura:rLectura,ciclo:rCiclo,metas:rMetas,ahorro:rAhorro,gastos:rGastos})[view]();if(innerWidth<=700)requestAnimationFrame(()=>document.querySelectorAll('.hdots').forEach(d=>{if(d.dataset.sc)return;const t=d.querySelector('.tdy');if(t){d.dataset.sc=1;d.scrollLeft=Math.max(0,t.offsetLeft-d.clientWidth/2)}}))}
 
 
 /* ---------- boot ---------- */
