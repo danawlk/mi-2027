@@ -1544,8 +1544,13 @@ section#lectura .ph{margin-bottom:0}
 #journal .jn-ir i{flex:1;border-bottom:2px dotted #e4c3ca;transform:translateY(-6px)}
 #journal .jn-ir em{font:500 12px "Inter Tight",sans-serif;font-style:normal;color:#B46A72;white-space:nowrap}
 #journal .jn-ir:hover span{color:#B46A72}
+#journal .jn-g3{display:grid;grid-template-columns:.8fr 1fr 1.3fr;gap:36px}
+#journal .jn-g3 .jn-hand{font-size:26px;margin-bottom:4px}
+#journal .jn-ir em.ok{font-size:15px;font-weight:700}
+#journal .jn-dom:not(.jn-on){opacity:.55}
+#journal .jn-dom.jn-on span{background:#F8D4DA;padding:0 6px;border-radius:3px}
 #journal .jn-mo .jn-mh{font-size:22px;margin:10px 0 0;color:#6b7480}
-@media(max-width:800px){#journal .jn-ix{grid-template-columns:1fr}#journal .jn-ir span{font-size:23px!important}}
+@media(max-width:800px){#journal .jn-star{top:12px;right:14px;width:18px}#journal .jn-sheet>.jn-hand{padding-right:18px}#journal .jn-ix,#journal .jn-g3{grid-template-columns:1fr}#journal .jn-g3{gap:18px}#journal .jn-ir span{font-size:23px!important}}
 #journal .jn-head{display:grid;grid-template-columns:1fr minmax(260px,38%);gap:28px;align-items:end}
 #journal .jn-head .jn-mes{flex-direction:column;align-items:stretch;gap:4px;margin:0;padding:16px 18px;border-radius:14px;background:#fbe7ec}
 #journal .jn-head .jn-mf{width:100%;min-width:0}
@@ -2580,10 +2585,10 @@ function rJournal(){const el=$('jx');if(el.contains(document.activeElement)&&doc
  const mi=parse(tk).getMonth(),MF=(S.journal.meses||{})[mi+1]||{},mdef=JMES[mi],mf=MF.f??(mdef[0]+(mdef[1]?'. '+mdef[1]:'')),ma=MF.a??mdef[2],O=S.journal.sobremi||{},sob=JSOB.filter(([f])=>String(O[f]||'').trim()).length,LD=S.journal.listas?.dejar||[],HJ=jHijos(),cd=Object.values((S.journal.carta||{}).a||{}).filter(v=>String(v).trim()).length;
  const o=jToday(),done=o.qs.filter((_,i)=>String(o.a?.[i]||'').trim()).length,C=S.journal.carta||{},W=S.journal['w-'+key(monday(T0()))]||{},wd=JDOM.filter((_,i)=>String(W['a'+(i+1)]||'').trim()).length,dl=Math.max(0,Math.round((new Date(2027,11,31)-parse(tk))/864e5));
  const SH=jSheets();
- const pd=(n,t)=>n?`${n} de ${t}`:'';
- const tiles=[['jn-dom','Cierre del domingo',wd?`${wd} de 3`:''],['','Amor propio',pd(jrc('amor'),21),'amor'],['','Soltar 2026',pd(jrc('soltar'),JREC.soltar.Q.length),'soltar'],['jn-car','Carta a mí',cd?`${cd} de 10`:''],['jn-sob1','Sobre mí',pd(sob,6)],['jn-lis','Cosas que quiero dejar de hacer',LD.length?`${LD.length}`:''],['jn-hij','Cartas a mi futuro hijo o hija',HJ.length?`${HJ.length}`:'']];
- el.innerHTML=`<div class="jn-g"><div class="jn-sheet">${JBOW}${JSTAR}<div class="jn-hand">${jfmt(tk).toLowerCase()}</div><h3 class="jn-hl">Preguntas de hoy</h3><p class="jn-st">${done?`${done} de ${o.qs.length} respondidas`:`${o.qs.length} preguntas`}</p><button class="btn jn-go">${done?'Seguir':'Empezar'} ›</button>
-  <div class="jn-idx"><div class="jn-hand">índice</div><div class="jn-ix">${tiles.map(([c,t,st,rec])=>`<button class="jn-ir ${c}"${rec?` data-rec="${rec}"`:''}><span>${t}</span><i></i><em>${st||'›'}</em></button>`).join('')}</div></div>
+ const pd=(n,t)=>n?`${n} de ${t}`:'›',ok=v=>v?'✓':'›',sun=parse(tk).getDay()===0;
+ const G3=[['los domingos',[['jn-dom'+(sun?' jn-on':''),'Cierre del domingo',wd===3?'✓':'›']]],['una sola vez',[['jn-sob1','Sobre mí',ok(sob===6)],['jn-car','Carta a mí',ok(cd===10)]]],['cuando tenga ganas',[['','Soltar 2026',pd(jrc('soltar'),JREC.soltar.Q.length),'soltar'],['','Amor propio',pd(jrc('amor'),21),'amor'],['jn-hij','Cartas a mi futuro hijo o hija','›'],['jn-lis','Cosas que quiero dejar de hacer','›']]]];
+ el.innerHTML=`<div class="jn-g"><div class="jn-sheet">${JBOW}${JSTAR}<div class="jn-hand">todos los días · ${jfmt(tk).toLowerCase()}</div><h3 class="jn-hl">Preguntas de hoy</h3><p class="jn-st">${done?`${done} de ${o.qs.length} respondidas`:`${o.qs.length} preguntas`}</p><button class="btn jn-go">${done?'Seguir':'Empezar'} ›</button>
+  <div class="jn-idx jn-g3">${G3.map(([h,l])=>`<div><div class="jn-hand">${h}</div>${l.map(([c,t,st,rec])=>`<button class="jn-ir ${c}"${rec?` data-rec="${rec}"`:''}><span>${t}</span><i></i><em${st==='✓'?' class="ok"':''}>${st}</em></button>`).join('')}</div>`).join('')}</div>
   <div class="jn-idx"><div class="jn-hand">días anteriores</div>${SH.length?(()=>{const ks=[...new Set(SH.map(h=>h.k))],G={};ks.forEach(k=>{const m=k.slice(0,7);(G[m]=G[m]||[]).push(k)});return Object.entries(G).map(([m,l])=>`<div class="jn-mo"><div class="jn-mh">${MES[+m.slice(5)-1]}</div><div class="jn-ix">${l.map(k=>`<button class="jn-pi jn-ir" data-k="${k}"><span>Respuestas del ${jlong(k)}</span><i></i><em>›</em></button>`).join('')}</div></div>`).join('')})():'<p class="jn-empty">Todavía no hay días.</p>'}</div></div></div>`}
 function jfit(t){if(!t)return;t.style.height='auto';t.style.height=Math.max(t.scrollHeight,t.classList.contains('jn-t')?260:64)+'px'}
 $('jx').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;jfit(t);if(!loaded)return;const tk=key(T0());
