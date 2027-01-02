@@ -2228,8 +2228,8 @@ async function gload(m,force){
  if(!mcp){gxErr='Google Sheets no está disponible en esta vista.';return}
  const now=Date.now();
  try{
-  if(force||!GX.base||now-GX.base.at>300000){const [cf,an,cat,de,cu,gl,hm,ha]=await Promise.all([gget("'Configuración'!A7:D26"),gget('Anual!A3:E14'),gget('Anual!A19:O60'),gget('Deudas!A4:D8'),gget('Deudas!A12:E61'),gget('Gol!A12:E60'),gget('Horizonte!B2'),gget('Horizonte!A12:C511')]);
-   GX.base={at:now,cf:cf.map((r,i)=>({r,row:7+i})).filter(x=>x.r[0]),cfn:cf.length,an,cat:cat.filter(r=>r[0]),de:de.map((r,i)=>({r,row:4+i})).filter(x=>x.r[0]),cu:cu.map((r,i)=>({r,row:12+i})).filter(x=>x.r[0]),gol:gl.map((r,i)=>({r,row:12+i})).filter(x=>x.r[0]),hmeta:num(hm?.[0]?.[0]),hap:ha.map((r,i)=>({r,row:12+i})).filter(x=>x.r[0]||x.r[1]),hlen:ha.length}}
+  if(force||!GX.base||now-GX.base.at>300000){const [cf,an,cat,de,cu,gl,hm,ha]=await Promise.all([gget("'Configuración'!A7:D26"),gget('Anual!A3:E14'),gget('Anual!A19:O60'),gget('Deudas!A4:D8'),gget('Deudas!A12:E400'),gget('Gol!A12:E60'),gget('Horizonte!B2'),gget('Horizonte!A12:C511')]);
+   GX.base={at:now,cf:cf.map((r,i)=>({r,row:7+i})).filter(x=>x.r[0]),cfn:cf.length,an,cat:cat.filter(r=>r[0]),de:(()=>{const C=cu.map((r,i)=>({r,row:12+i})).filter(x=>x.r[0]),N=[...new Set(C.map(x=>x.r[0]))];return N.map(n=>{const xs=C.filter(x=>x.r[0]===n),t=xs.reduce((a,x)=>a+num(x.r[3]),0),v=xs.filter(x=>x.r[4]==='Sí').reduce((a,x)=>a+num(x.r[3]),0),ti=de.findIndex(r=>r[0]===n);return {r:[n,t,v,t-v],row:ti>=0?4+ti:0}})})(),cu:cu.map((r,i)=>({r,row:12+i})).filter(x=>x.r[0]),gol:gl.map((r,i)=>({r,row:12+i})).filter(x=>x.r[0]),hmeta:num(hm?.[0]?.[0]),hap:ha.map((r,i)=>({r,row:12+i})).filter(x=>x.r[0]||x.r[1]),hlen:ha.length}}
   if(force||!GX['m'+m]||now-GX['m'+m].at>300000){const t=gtop(m);GX['m'+m]={at:now,t,rows:await gget(`Movimientos!A${t+3}:F${t+43}`)}}
   gxErr=''}catch(e){gxErr='No pude leer la planilla. Revisá que Google Sheets siga conectado.'}
 }
@@ -2287,7 +2287,7 @@ document.addEventListener('click',e=>{
 const gput=(range,values)=>mcp.callTool('Google Sheets','update_values',{spreadsheetId:GSID,range,values});
 async function gdo(fn,ok){try{await fn();await gload(gxm,true);rGastos();if(ok)toast(ok)}catch(err){toast(err.message&&err.message.length<80&&!/tool|error/i.test(err.message)?err.message:'No se pudo guardar en la planilla')}}
 document.addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('gxdnm')||!mcp)return;const nv=t.value.trim(),old=t.dataset.old;if(!nv||nv===old){t.value=old;return}if(GX.base.de.some(x=>x.r[0]===nv)){toast('Ya hay una deuda con ese nombre');t.value=old;return}t.blur();
- gdo(async()=>{await gput(`Deudas!A${t.dataset.row}`,[[nv]]);for(const x of GX.base.cu.filter(x=>x.r[0]===old))await gput(`Deudas!A${x.row}`,[[nv]])},'Nombre actualizado')});
+ gdo(async()=>{if(+t.dataset.row)await gput(`Deudas!A${t.dataset.row}`,[[nv]]);for(const x of GX.base.cu.filter(x=>x.r[0]===old))await gput(`Deudas!A${x.row}`,[[nv]])},'Nombre actualizado')});
 document.addEventListener('change',e=>{const t=e.target;if(t.id!=='hmeta'||!mcp)return;gdo(()=>gput('Horizonte!B2',[[+t.value||0]]),'Meta actualizada')});
 document.addEventListener('click',e=>{const b=e.target.closest('.hdel');if(!b||!mcp)return;gdo(()=>gput(`Horizonte!A${b.dataset.row}:C${b.dataset.row}`,[['','','']]),'Aporte borrado')});
 document.addEventListener('submit',e=>{if(e.target.id!=='horf'||!mcp)return;e.preventDefault();const v=+$('hav').value,d=$('had').value;if(!v||!d)return;
@@ -2305,10 +2305,10 @@ document.addEventListener('submit',e=>{if(!mcp)return;
  if(e.target.id==='gxncf'){e.preventDefault();const n=$('gxnn').value.trim();if(!n)return;const B=GX.base;
   gdo(async()=>{const r=await gget("'Configuración'!A7:A26");let i=0;while(i<20&&r[i]&&r[i][0])i++;if(i>=20)throw new Error('La planilla admite hasta 20 categorías');await gput(`'Configuración'!A${7+i}:D${7+i}`,[[n,$('gxng').value,$('gxnt').value,+$('gxnb').value||0]])},'Categoría agregada')}
  if(e.target.id==='gxndf'){e.preventDefault();const n=$('gxdn').value.trim(),q=+$('gxdq').value,v=+$('gxdv').value,mm=$('gxdm').value;if(!n||!q||!v||!mm||window._gxdb)return;if(GX.base?.de.some(x=>x.r[0].toLowerCase()===n.toLowerCase())){toast('Ya hay una deuda con ese nombre');return}window._gxdb=1;e.target.querySelector('button')?.setAttribute('disabled','');
-  gdo(async()=>{try{const [a,c]=await Promise.all([gget('Deudas!A4:A8'),gget('Deudas!A12:A61')]);let i=0;while(i<5&&a[i]&&a[i][0])i++;if(i>=5)throw new Error('La planilla admite hasta 5 deudas');
-   let j=0;while(j<50&&c[j]&&c[j][0])j++;if(j+q>50)throw new Error('No hay lugar para tantas cuotas en la planilla');
+  gdo(async()=>{try{const [a,c]=await Promise.all([gget('Deudas!A4:A8'),gget('Deudas!A12:A400')]);let i=0;while(i<5&&a[i]&&a[i][0])i++;
+   let j=c.length;while(j>0&&!(c[j-1]&&c[j-1][0]))j--;
    let y=+mm.slice(0,4),mo=+mm.slice(5,7);const rows=[];for(let k=1;k<=q;k++){rows.push([n,k,`=DATE(${y};${mo};1)`,v,'No']);mo++;if(mo>12){mo=1;y++}}
-   await gput(`Deudas!A${4+i}`,[[n]]);await gput(`Deudas!A${12+j}:E${12+j+q-1}`,rows)}finally{window._gxdb=0}},'Deuda agregada')}});
+   if(i<5)await gput(`Deudas!A${4+i}`,[[n]]);await gput(`Deudas!A${12+j}:E${12+j+q-1}`,rows)}finally{window._gxdb=0}},'Deuda agregada')}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='gxf')return;e.preventDefault();if(!mcp)return;
  const d=$('gxd').value,v=+$('gxv').value;if(!d||!v)return;const m=+d.slice(5,7)-1,btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Guardando…';
  try{let r;if(gxEdit&&gxEdit.m===m)r=gtop(m)+3+gxEdit.i;else{if(gxEdit){const o=gtop(gxEdit.m)+3+gxEdit.i;await mcp.callTool('Google Sheets','update_values',{spreadsheetId:GSID,range:`Movimientos!A${o}:F${o}`,values:[['','','','','','']]});await gload(gxEdit.m,true)}
