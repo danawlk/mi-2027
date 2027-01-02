@@ -2369,7 +2369,7 @@ function rGastos(force){
   </details></div>
  </div>
  <div class="dcol">
-  <div class="glist gnbox"><div class="hlh"><h3>Deudas</h3></div><div class="gndebt"><span>Debés en total</span><b>${money(debT)}</b><small>${debN} ${debN===1?'deuda':'deudas'} · ${money(debM)} este mes</small></div>${dd}
+  <div class="glist gnbox"><div class="hlh"><h3>Deudas</h3></div><div class="gndebt"><span>Debés en total</span><b>${money(debT)}</b><small>${debN} ${debN===1?'deuda':'deudas'}</small></div>${dd}
   <form class="gxnc" id="gxndf"><input type="text" id="gxdn" placeholder="Nueva deuda" aria-label="Nueva deuda"><input type="number" id="gxdq" min="1" max="48" placeholder="Cuotas" aria-label="Cantidad de cuotas"><input type="number" id="gxdv" min="0" step="1" placeholder="$ Cuota" aria-label="Monto de la cuota"><input type="month" id="gxdm" min="2026-01" value="2027-${pad(m+1)}" aria-label="Primera cuota"><button class="btn">Agregar</button></form></div>
  </div></div>
  ${gxErr?`<p class="lbl" style="margin-top:10px">${esc(gxErr)}</p>`:''}`;
