@@ -2304,11 +2304,11 @@ document.addEventListener('click',e=>{const q=e.target.closest('.gxq:not(.gq)');
 document.addEventListener('submit',e=>{if(!mcp)return;
  if(e.target.id==='gxncf'){e.preventDefault();const n=$('gxnn').value.trim();if(!n)return;const B=GX.base;
   gdo(async()=>{const r=await gget("'Configuración'!A7:A26");let i=0;while(i<20&&r[i]&&r[i][0])i++;if(i>=20)throw new Error('La planilla admite hasta 20 categorías');await gput(`'Configuración'!A${7+i}:D${7+i}`,[[n,$('gxng').value,$('gxnt').value,+$('gxnb').value||0]])},'Categoría agregada')}
- if(e.target.id==='gxndf'){e.preventDefault();const n=$('gxdn').value.trim(),q=+$('gxdq').value,v=+$('gxdv').value,mm=$('gxdm').value;if(!n||!q||!v||!mm)return;
-  gdo(async()=>{const [a,c]=await Promise.all([gget('Deudas!A4:A8'),gget('Deudas!A12:A61')]);let i=0;while(i<5&&a[i]&&a[i][0])i++;if(i>=5)throw new Error('La planilla admite hasta 5 deudas');
+ if(e.target.id==='gxndf'){e.preventDefault();const n=$('gxdn').value.trim(),q=+$('gxdq').value,v=+$('gxdv').value,mm=$('gxdm').value;if(!n||!q||!v||!mm||window._gxdb)return;if(GX.base?.de.some(x=>x.r[0].toLowerCase()===n.toLowerCase())){toast('Ya hay una deuda con ese nombre');return}window._gxdb=1;e.target.querySelector('button')?.setAttribute('disabled','');
+  gdo(async()=>{try{const [a,c]=await Promise.all([gget('Deudas!A4:A8'),gget('Deudas!A12:A61')]);let i=0;while(i<5&&a[i]&&a[i][0])i++;if(i>=5)throw new Error('La planilla admite hasta 5 deudas');
    let j=0;while(j<50&&c[j]&&c[j][0])j++;if(j+q>50)throw new Error('No hay lugar para tantas cuotas en la planilla');
    let y=+mm.slice(0,4),mo=+mm.slice(5,7);const rows=[];for(let k=1;k<=q;k++){rows.push([n,k,`=DATE(${y};${mo};1)`,v,'No']);mo++;if(mo>12){mo=1;y++}}
-   await gput(`Deudas!A${4+i}`,[[n]]);await gput(`Deudas!A${12+j}:E${12+j+q-1}`,rows)},'Deuda agregada')}});
+   await gput(`Deudas!A${4+i}`,[[n]]);await gput(`Deudas!A${12+j}:E${12+j+q-1}`,rows)}finally{window._gxdb=0}},'Deuda agregada')}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='gxf')return;e.preventDefault();if(!mcp)return;
  const d=$('gxd').value,v=+$('gxv').value;if(!d||!v)return;const m=+d.slice(5,7)-1,btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Guardando…';
  try{let r;if(gxEdit&&gxEdit.m===m)r=gtop(m)+3+gxEdit.i;else{if(gxEdit){const o=gtop(gxEdit.m)+3+gxEdit.i;await mcp.callTool('Google Sheets','update_values',{spreadsheetId:GSID,range:`Movimientos!A${o}:F${o}`,values:[['','','','','','']]});await gload(gxEdit.m,true)}
