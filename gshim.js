@@ -3,7 +3,7 @@
 const CFG=window.MI2027_CFG||{};
 const SCOPES='https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/spreadsheets';
 const DATA_TAB='App datos';const CH=40000;
-const COLS=['days','goals','months','events','savings','wheel','config','books','clean'];
+const COLS=['days','goals','months','events','savings','wheel','config','books','clean','journal'];
 let tok=null,tokExp=0,tc=null,waiters=[];
 try{const t=JSON.parse(localStorage.getItem('mi2027:tok')||'null');if(t&&t.exp>Date.now()+60000){tok=t.v;tokExp=t.exp}}catch(e){}
 
