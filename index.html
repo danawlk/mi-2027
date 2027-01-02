@@ -1358,6 +1358,7 @@ section#lectura .ph{margin-bottom:0}
 
 
 .yg i[style*="--yc"]{background:var(--yc)!important;outline-color:transparent}
+.mt td.c .mc[aria-pressed=true]{background:var(--mc)!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -1868,8 +1869,8 @@ function monthTracker(y,mo){
  const H=habits(),nd=new Date(y,mo+1,0).getDate(),tk=key(T0()),days=Array.from({length:nd},(_,i)=>new Date(y,mo,i+1));
  let t=`<div class="mt"><table><thead><tr><th></th>${days.map(d=>`<th class="${key(d)===tk?'today':''}">${L7[(d.getDay()+6)%7]}<br>${d.getDate()}</th>`).join('')}<th></th></tr></thead><tbody>`;
  H.forEach((h,j)=>{const c=hcol(h,j);let done=0;
-  const cells=days.map(d=>{const k=key(d),on=!!S.days[k]?.[h.id];if(on)done++;return `<td class="c"><button class="mc hb2${k>tk?' fut':''}" data-h="${esc(h.id)}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.name)} ${d.getDate()}" style="${on?`background:${c}`:''}"></button></td>`}).join('');
-  t+=`<tr><td class="n"><span style="color:${c}">${hicon(h)}<span style="color:var(--ink)">${esc(h.name)}</span></span></td>${cells}<td class="k">${done} días</td></tr>`});
+  const cells=days.map(d=>{const k=key(d),on=!!S.days[k]?.[h.id];if(on)done++;return `<td class="c"><button class="mc hb2${k>tk?' fut':''}" data-h="${esc(h.id)}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.name)} ${d.getDate()}" style="${on?`--mc:${c}`:''}"></button></td>`}).join('');
+  t+=`<tr><td class="n"><span style="color:${c}">${hicon(h)}<span style="color:var(--ink)">${esc(h.name)}</span></span></td>${cells}<td class="k">${done} ${done===1?'día':'días'}</td></tr>`});
  return t+'</tbody></table></div>';
 }
 function runs(f){const ks=Object.keys(S.days).filter(k=>S.days[k]?.[f]).sort();let best=0,c=0,prev=null;for(const k of ks){c=prev&&key(addD(parse(prev),1))===k?c+1:1;best=Math.max(best,c);prev=k}return best}
