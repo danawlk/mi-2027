@@ -1614,6 +1614,66 @@ section#lectura .ph{margin-bottom:0}
 #journal .jn-pl{border-top:0!important}
 #journal .jn-flow .jn-hl{align-self:flex-start}
 @media(max-width:800px){#journal .jn-sheet{padding:26px 18px 26px 44px}#journal .jn-flow{padding:22px 18px 26px 44px}#journal .jn-sheet::before,#journal .jn-flow::before{left:-18px}#journal .jn-hl{font-size:26px}#journal .jn-sob{grid-template-columns:1fr}#journal .jn-bow{left:14px;width:50px}}
+
+/* Gastos v2 */
+#gastos .gnbox{padding:22px 24px!important}
+#gastos .gnbox .hlh{padding:0 0 10px!important;margin-bottom:6px!important;justify-content:space-between}
+#gastos .gnsum{font:600 13px "Inter Tight",sans-serif;color:#6b7480}
+#gastos .gnfxs{display:grid}
+#gastos .gnfx{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid #e4e6ea;padding:10px 0;font:inherit;color:#2D3A47;text-align:left;cursor:pointer;min-height:48px}
+#gastos .gnfx:last-child{border-bottom:0}
+#gastos .gnck{width:24px;height:24px;border-radius:50%;border:2px solid #cfd4c0;background:#fff;flex:none;display:grid;place-items:center;transition:background .15s,border-color .15s}
+#gastos .gnfx.on .gnck{background:#b5bd68;border-color:#b5bd68}
+#gastos .gnfx.on .gnck::after{content:'';width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+#gastos .gnfn{flex:1;font:500 15px "Inter Tight",sans-serif}
+#gastos .gnfn small{display:block;font-size:12px;color:#8a929b;font-weight:500;margin-top:1px}
+#gastos .gnfx>b{font:700 15px "Inter Tight",sans-serif}
+#gastos .gnfx.on>b{color:#8a929b}
+#gastos .gnf{display:grid;gap:12px}
+#gastos .gnamt{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:6px 16px;margin-top:6px}
+#gastos .gnamt.need{border-color:#B46A72}
+#gastos .gnamt span{font:700 20px "Inter Tight",sans-serif;color:#8a929b}
+#gastos .gnamt input{border:0!important;background:transparent!important;box-shadow:none!important;font:700 24px "Inter Tight",sans-serif!important;color:#2D3A47;width:100%;padding:6px 0!important;outline:0;min-height:0}
+#gastos .gnchips,#gastos .gninc{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+#gastos .gnchip{display:block;background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:10px 12px;text-align:left;font:inherit;color:#2D3A47;cursor:pointer;min-height:56px}
+#gastos .gnchip:hover{border-color:#2D3A47}
+#gastos .gnchip.sel{border-color:#2D3A47;box-shadow:inset 0 0 0 1px #2D3A47}
+#gastos .gnchip b{display:block;font:600 14px "Inter Tight",sans-serif}
+#gastos .gnchip small{display:block;font:500 12px "Inter Tight",sans-serif;color:#8a929b;margin-top:2px}
+#gastos .gnchip i{display:block;height:3px;background:#e8eaed;border-radius:3px;margin-top:7px;overflow:hidden}
+#gastos .gnchip i u{display:block;height:100%;background:#2D3A47;border-radius:3px}
+#gastos .gnchip.over small{color:#B46A72}#gastos .gnchip.over i u{background:#B46A72}
+#gastos .gninc{margin-top:12px}#gastos .gninc>span{grid-column:1/-1;font:600 12px "Inter Tight",sans-serif;color:#6b7480;letter-spacing:.06em;text-transform:uppercase}
+#gastos .gnmore summary{cursor:pointer;font:600 13px "Inter Tight",sans-serif;color:#B46A72;list-style:none;padding:4px 0}
+#gastos .gnmore summary::-webkit-details-marker{display:none}
+#gastos .gnmore summary::before{content:'+ '}#gastos .gnmore[open] summary::before{content:'− '}
+#gastos .gnopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#gastos .gnopts label{display:grid;gap:4px;font:600 12px "Inter Tight",sans-serif;color:#6b7480}
+#gastos .gnopts input,#gastos .gnopts select{min-height:40px}
+#gastos .gnedit{display:flex;gap:8px;justify-content:flex-end}
+#gastos .gnm{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e4e6ea}
+#gastos .gnm.ed{background:#fff;border-radius:10px;padding:10px 8px}
+#gastos .gnd{font:600 12px "Inter Tight",sans-serif;color:#6b7480}
+#gastos .gnn b{display:block;font:600 14px "Inter Tight",sans-serif}
+#gastos .gnn small{display:block;font:500 12px "Inter Tight",sans-serif;color:#8a929b}
+#gastos .gnv{font:700 14px "Inter Tight",sans-serif}#gastos .gnv.in{color:#6f7a2e}
+#gastos .gna{display:flex;gap:6px}
+#gastos .gnb{border:1px solid #dfe2e6;background:#fff;color:#6b7480;font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:6px 10px;cursor:pointer;min-height:30px}
+#gastos .gnb.del{border-color:#E3C9CC;color:#B46A72}
+#gastos .gnempty{margin:8px 0;color:#8a929b;font-size:13px}
+#gastos .gncfg{margin-top:14px}
+#gastos .gncg h4{margin:12px 0 4px;font:600 12px "Inter Tight",sans-serif;color:#6b7480;letter-spacing:.06em;text-transform:uppercase}
+#gastos .gncr{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:14px}
+#gastos .gncr .gxb input{width:110px}
+#gastos .gncfg .gxnc{margin-top:12px;padding:0!important}
+#gastos .gxd>.gxr{grid-template-columns:minmax(0,1fr) 70px auto auto!important}
+#gastos .gxd .gxdn2{min-width:0}#gastos .gxd .gxdnm{flex:0 1 auto;min-width:3ch}
+#gastos .gndebt{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;background:#fff;border-radius:14px;padding:14px 16px;margin:6px 0 10px}
+#gastos .gndebt span{font:600 13px "Inter Tight",sans-serif;color:#6b7480}
+#gastos .gndebt b{grid-row:span 2;font:700 26px "Inter Tight",sans-serif;color:#2D3A47}
+#gastos .gndebt small{font:500 12px "Inter Tight",sans-serif;color:#8a929b}
+@media(max-width:640px){#gastos .gnbox{padding:18px 16px!important}#gastos .gnchips,#gastos .gninc{grid-template-columns:1fr 1fr}#gastos .gnopts{grid-template-columns:1fr}
+ #gastos .gnm{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px}#gastos .gna{grid-column:2/-1;justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -2254,7 +2314,8 @@ function golHTML(B){const G=B.gol||[];if(!G.length)return '';const n=G.length,pd
  return `<div class="golc"><div class="golimg" style="--p:${p.toFixed(1)}%"><img src="img/gol_line.webp" alt="" class="gl0"><img src="img/gol.webp" alt="Gol" class="gl1"></div>
  <div class="golr"><div class="kick">EL GOL</div><div class="golp">${Math.round(p)}<small>%</small></div><div class="gsn"><span><b>${pd.length}</b> de ${n} cuotas</span><span><b>${money(pg)}</b> pagado</span><span><b>${money(tot-pg)}</b> falta</span></div>
  <div class="golq" style="--n:${n}">${G.map(x=>`<button class="gxq gq${x.r[3]==='Sí'?' on':''}" data-row="${x.row}" aria-pressed="${x.r[3]==='Sí'}" title="Cuota ${esc(x.r[0])} · ${esc(x.r[1])} · ${esc(x.r[2])}">${esc(x.r[0])}</button>`).join('')}</div></div></div>`}
-const GXKEEP=['gxd','gxc','gxde','gxv','gxp2','gxq','gxdn','gxdq','gxdv','gxdm','hav','had','han','gxnn','gxng','gxnt','gxnb'];let gxReset=false;
+const GXKEEP=['gxday','gxc','gxde','gxv','gxp2','gxq','gxdn','gxdq','gxdv','gxdm','hav','had','han','gxnn','gxng','gxnt','gxnb'];let gxReset=false;
+function gmon(v){v=String(v||'');let q=v.match(/^(\d{1,2})\/(\d{1,2})\/2027/);if(q)return +q[2]-1;const i=MES.findIndex(x=>v.toLowerCase().startsWith(x));return /2027/.test(v)?i:-1}
 function rGastos(force){
  if(gxm===null)gxm=T0().getMonth();const m=gxm;
  $('gxt').innerHTML=`${MES[m][0].toUpperCase()+MES[m].slice(1)} <em>2027</em>`;
@@ -2272,20 +2333,44 @@ function rGastos(force){
  const T3=[['Necesidad','Necesidades',50,'#5d6a2e'],['Gusto','Gustos',30,'#d9899b'],['Ahorro y deudas','Ahorro y deudas',20,'#b3bb5f']].map(([t,lb,meta,col])=>{const r=exp.filter(x=>x.t===t).reduce((a,x)=>a+(real[x.c]||0),0),pp=ing?Math.round(r/ing*100):0,mx=ing*meta/100,dif=mx-r;
   return `<div class="g3r"><div class="g3h"><span><i style="background:${col}"></i>${lb}</span><b>${money(r)}</b></div><div class="g3b"><i style="width:${Math.min(100,pp/meta*100).toFixed(0)}%;background:${col}"></i></div><small>${pp}% de tus ingresos · ideal ${meta}% (${money(mx)}) · ${dif>=0?(t==='Ahorro y deudas'?'faltan ':'te quedan ')+money(dif):'te pasaste '+money(-dif)}</small></div>`}).join('');
  const mv=(M.rows||[]).map((r,i)=>({i,f:r[0],c:r[1]||'',d:r[2]||'',v:num(r[3]),p:r[4]||'',q:r[5]||''})).filter(x=>x.f);
- const mvh=mv.length?mv.slice().reverse().map(x=>{const isI=grp[x.c]?.g==='Ingresos';return `<div class="gxm${gxEdit&&gxEdit.i===x.i&&gxEdit.m===m?' ed':''}" data-i="${x.i}"><span class="gxf">${esc(x.f.slice(0,5))}</span><div><b>${esc(x.d||x.c)}</b><small>${esc(x.c)}${x.p?' · '+esc(x.p):''}${x.q?' · '+esc(x.q)+' cuotas':''}</small></div><b class="${isI?'in':''}">${isI?'+':''}${money(x.v)}</b><span class="gxa"><button class="gxe" data-i="${x.i}" aria-label="Editar">✎</button><button class="gxx" data-i="${x.i}" aria-label="Borrar">×</button></span></div>`}).join(''):'<p class="lbl" style="padding:6px 22px 14px">Sin movimientos este mes.</p>';
+ const E=gxEdit&&gxEdit.m===m?gxEdit:null;
+ const MA=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],fd=f=>{const d=+f.slice(0,2),mo=+f.slice(3,5);return d&&mo?`${d} ${MA[mo-1]}`:esc(f)};
+ const mvh=mv.length?mv.slice().reverse().map(x=>{const isI=grp[x.c]?.g==='Ingresos';return `<div class="gnm${gxEdit&&gxEdit.i===x.i&&gxEdit.m===m?' ed':''}" data-i="${x.i}"><span class="gnd">${fd(x.f)}</span><div class="gnn"><b>${esc(x.d||x.c)}</b><small>${x.d?esc(x.c)+' · ':''}${esc(x.p||'')}${x.q?' · '+esc(x.q)+' cuotas':''}</small></div><b class="gnv${isI?' in':''}">${isI?'+':''}${money(x.v)}</b><span class="gna"><button class="gnb gxe" data-i="${x.i}">Editar</button><button class="gnb del gxx" data-i="${x.i}">Borrar</button></span></div>`}).join(''):'<p class="gnempty">Todavía no hay movimientos este mes.</p>';
+ const fijos=exp.filter(x=>x.g==='Fijos'),fpaid=c=>mv.filter(x=>x.c===c),fT=fijos.reduce((a,x)=>a+x.b,0),fR=fijos.reduce((a,x)=>a+(real[x.c]||0),0);
+ const fxh=fijos.map(x=>{const ps=fpaid(x.c),on=ps.length>0,last=ps[ps.length-1];return `<button class="gnfx${on?' on':''}" data-c="${esc(x.c)}" data-i="${on?last.i:''}" data-b="${x.b}" aria-pressed="${on}"><span class="gnck"></span><span class="gnfn">${esc(x.c)}${on?`<small>Pagado el ${fd(last.f)}</small>`:''}</span><b>${money(on?ps.reduce((a,y)=>a+y.v,0):x.b)}</b></button>`}).join('');
+ const chips=exp.filter(x=>x.g!=='Fijos'&&x.c!=='Gol'&&x.c!=='Horizonte'),inc=cfg.filter(x=>x.g==='Ingresos'&&x.c!=='Sueldo');
+ const chip=x=>{const r=real[x.c]||0,p=x.b?Math.min(100,r/x.b*100):0;return `<button type="button" class="gnchip${E&&E.c===x.c?' sel':''}${x.b&&r>x.b?' over':''}" data-c="${esc(x.c)}"><b>${esc(x.c)}</b><small>${money(r)}${x.b?' de '+money(x.b):''}</small>${x.b?`<i><u style="width:${p.toFixed(0)}%"></u></i>`:''}</button>`};
+ const mdays=new Date(2027,m+1,0).getDate(),tday=T0().getMonth()===m&&T0().getFullYear()===2027?T0().getDate():1,dsel=E?+E.f.slice(0,2):tday;
  const HID=S.config.deudas?.ocultas||[];const dd=B.de.filter(({r})=>!HID.includes(r[0])).map(({r,row})=>{const t=num(r[1]),v=num(r[2]),f=num(r[3]),cs=B.cu.filter(x=>x.r[0]===r[0]);return `<div class="gxd"><div class="gxr"><span class="gxdn2"><input class="gxdnm" size="${Math.max(4,[...r[0]].length+1)}" value="${esc(r[0])}" data-row="${row}" data-old="${esc(r[0])}" maxlength="40" aria-label="Nombre de la deuda"><button class="gxdx" data-n="${esc(r[0])}" aria-label="Borrar ${esc(r[0])}">Borrar</button></span><div class="sbar"><i style="width:${t?Math.round(v/t*100):0}%"></i></div>${f<=0&&t?`<b class="gxok">Pagado</b><button class="gxarch" data-n="${esc(r[0])}" aria-label="Sacar ${esc(r[0])} de la lista"></button>`:`<b>${money(f)}</b><small>falta</small>`}</div><div class="gxcu">${cs.map(x=>`<button class="gxq${x.r[4]==='Sí'?' on':''}" data-row="${x.row}" aria-pressed="${x.r[4]==='Sí'}" title="Cuota ${esc(x.r[1])} · ${esc(x.r[2])} · ${esc(x.r[3])}">${esc(x.r[1])}</button>`).join('')}</div></div>`}).join('');
- const today=T0(),E=gxEdit&&gxEdit.m===m?gxEdit:null,dflt=E?`2027-${E.f.slice(3,5)}-${E.f.slice(0,2)}`:today.getMonth()===m?key(today):`2027-${pad(m+1)}-01`;
+ const vis=B.de.filter(({r})=>!HID.includes(r[0])),debT=vis.reduce((a,{r})=>a+Math.max(0,num(r[3])),0),debN=vis.filter(({r})=>num(r[3])>0).length,debM=B.cu.filter(x=>!HID.includes(x.r[0])&&x.r[4]!=='Sí'&&gmon(x.r[2])===m).reduce((a,x)=>a+num(x.r[3]),0);
+ const today=T0(),dflt=E?`2027-${E.f.slice(3,5)}-${E.f.slice(0,2)}`:today.getMonth()===m?key(today):`2027-${pad(m+1)}-01`;
  const keep=gxReset?null:Object.fromEntries(GXKEEP.map(id=>[id,$(id)?.value]).filter(x=>x[1]!=null)),fid=document.activeElement?.id;gxReset=false;
  $('gx').innerHTML=`<div class="gxtop">${golHTML(B)}${horHTML(B)}</div>`+`<div class="gsum2"><div class="gsbig asb${queda<0?' neg':''}">${money(queda)}</div><div class="gsr"><div class="gsl">Te queda</div><div class="gsbar"><i style="width:${pg}%"></i></div><div class="gsn"><label class="gxsue">Sueldo $<input type="number" id="gxsu" min="0" step="1000" value="${mv.filter(x=>x.c==='Sueldo').reduce((a,x)=>a+x.v,0)||''}" placeholder="0" aria-label="Sueldo del mes"></label><span><b>${money(ing)}</b> ingresos</span><span><b>${money(gas)}</b> gastos</span><span><b>${pg}%</b> gastado</span></div></div></div>
- <div class="gx2"><div class="dcol"><div class="glist"><div class="hlh"><h3>Movimientos</h3><span class="lbl">${mv.length}</span></div>
-  <form class="gxadd" id="gxf"><input type="date" id="gxd" value="${dflt}" min="2027-01-01" max="2027-12-31" aria-label="Fecha"><select id="gxc" aria-label="Categoría">${(()=>{const d0=E?E.c:(cfg.find(x=>x.t!=='Ingreso')||cfg[0]||{}).c;return cfg.map(x=>`<option ${d0===x.c?'selected':''}>${esc(x.c)}</option>`).join('')})()}</select><input type="text" id="gxde" placeholder="Detalle" aria-label="Detalle" value="${E?esc(E.d):''}"><input type="number" id="gxv" min="0" step="1" placeholder="$ Monto" aria-label="Monto" value="${E?E.v:''}"><select id="gxp2" aria-label="Medio de pago">${MEDIOS.map(x=>`<option ${E&&E.p===x?'selected':''}>${x}</option>`).join('')}</select><input type="number" id="gxq" min="1" max="48" placeholder="Cuotas" aria-label="Cuotas" value="${E&&E.q?esc(E.q):''}">${E?'<button type="button" class="btn ghost" id="gxcan">Cancelar</button>':''}<button class="btn">${E?'Guardar':'Agregar'}</button></form>
-  <div class="gxms">${mvh}</div></div>
-  <div class="glist"><div class="hlh"><h3>Deudas</h3></div>${dd}
-  <form class="gxnc" id="gxndf"><input type="text" id="gxdn" placeholder="Nueva deuda" aria-label="Nueva deuda"><input type="number" id="gxdq" min="1" max="48" placeholder="Cuotas" aria-label="Cantidad de cuotas"><input type="number" id="gxdv" min="0" step="1" placeholder="$ Cuota" aria-label="Monto de la cuota"><input type="month" id="gxdm" min="2026-01" value="2027-${pad(m+1)}" aria-label="Primera cuota"><button class="btn">Agregar</button></form></div></div>
+ <div class="gx2"><div class="dcol">
+  <div class="glist gnbox"><div class="hlh"><h3>Fijos de ${MES[m]}</h3><span class="gnsum">${money(fR)} de ${money(fT)}</span></div><div class="gnfxs">${fxh}</div></div>
+  <div class="glist gnbox"><div class="hlh"><h3>${E?'Editar movimiento':'Otros gastos'}</h3><span class="gnsum">${E?'':dsel===T0().getDate()&&T0().getMonth()===m?'hoy, '+tday+' de '+MES[m]:''}</span></div>
+  <form id="gxf" class="gnf" autocomplete="off"><label class="gnamt"><span>$</span><input type="number" id="gxv" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Monto" value="${E?E.v:''}"></label>
+   <input type="hidden" id="gxc" value="${E?esc(E.c):''}">
+   <div class="gnchips">${chips.map(chip).join('')}</div>
+   <details class="gnmore"${E?' open':''}><summary>Fecha, detalle, medio de pago o cuotas</summary>
+    <div class="gnopts"><label>Día<select id="gxday">${Array.from({length:mdays},(_,k)=>k+1).map(d=>`<option value="${d}"${d===dsel?' selected':''}>${d} de ${MES[m]}${d===T0().getDate()&&T0().getMonth()===m?' (hoy)':''}</option>`).join('')}</select></label>
+    <label>Detalle<input type="text" id="gxde" maxlength="60" value="${E?esc(E.d):''}"></label>
+    <label>Medio de pago<select id="gxp2">${MEDIOS.map(x=>`<option ${E&&E.p===x?'selected':''}>${x}</option>`).join('')}</select></label>
+    <label>Cuotas<input type="number" id="gxq" min="1" max="48" value="${E&&E.q?esc(E.q):''}"></label></div>
+    ${inc.length?`<div class="gninc"><span>Ingresos</span>${inc.map(chip).join('')}</div>`:''}
+   </details>
+   ${E?`<div class="gnedit"><button type="button" class="btn ghost" id="gxcan">Cancelar</button><button class="btn">Guardar</button></div>`:''}
+  </form></div>
+  <div class="glist gnbox"><div class="hlh"><h3>Últimos movimientos</h3><span class="gnsum">${MES[m]}</span></div><div class="gnms">${mvh}</div>
+  <details class="gnmore gncfg"><summary>Categorías y montos previstos</summary>
+   ${['Fijos','Variables','Deudas','Ahorro','Ingresos'].map(g=>{const xs=cfg.filter(x=>x.g===g&&x.c!=='Gol'&&x.c!=='Horizonte');return xs.length?`<div class="gncg"><h4>${g}</h4>${xs.map(x=>`<label class="gncr"><span>${esc(x.c)}</span><span class="gxb">$<input type="number" min="0" step="1000" value="${x.b||''}" placeholder="0" data-row="${x.row}" aria-label="Monto previsto ${esc(x.c)}"></span></label>`).join('')}</div>`:''}).join('')}
+   <form class="gxnc" id="gxncf"><input type="text" id="gxnn" placeholder="Nueva categoría" aria-label="Nueva categoría"><select id="gxng" aria-label="Grupo">${['Variables','Fijos','Deudas','Ahorro','Ingresos'].map(x=>`<option>${x}</option>`).join('')}</select><select id="gxnt" aria-label="Tipo">${['Necesidad','Gusto','Ahorro y deudas','Ingreso'].map(x=>`<option>${x}</option>`).join('')}</select><input type="number" id="gxnb" min="0" step="1000" placeholder="$ Monto" aria-label="Monto previsto"><button class="btn">Agregar</button></form>
+  </details></div>
+ </div>
  <div class="dcol">
-  <div class="glist"><div class="hlh"><h3>Por categoría</h3></div>${cats}
-  <div class="gxg"><h4>Ingresos<span></span></h4>${cfg.filter(x=>x.g==='Ingresos').map(x=>`<div class="gxr"><span>${esc(x.c)}</span><div></div><b>${money(real[x.c]||0)}</b><label class="gxb">de $<input type="number" min="0" step="1000" value="${x.b||''}" placeholder="0" data-row="${x.row}" aria-label="Esperado ${esc(x.c)}"></label></div>`).join('')}</div>
-  <form class="gxnc" id="gxncf"><input type="text" id="gxnn" placeholder="Nueva categoría" aria-label="Nueva categoría"><select id="gxng" aria-label="Grupo">${['Variables','Fijos','Deudas','Ahorro','Ingresos'].map(x=>`<option>${x}</option>`).join('')}</select><select id="gxnt" aria-label="Tipo">${['Necesidad','Gusto','Ahorro y deudas','Ingreso'].map(x=>`<option>${x}</option>`).join('')}</select><input type="number" id="gxnb" min="0" step="1000" placeholder="$ Presupuesto" aria-label="Presupuesto"><button class="btn">Agregar</button></form></div></div></div>
+  <div class="glist gnbox"><div class="hlh"><h3>Deudas</h3></div><div class="gndebt"><span>Debés en total</span><b>${money(debT)}</b><small>${debN} ${debN===1?'deuda':'deudas'} · ${money(debM)} este mes</small></div>${dd}
+  <form class="gxnc" id="gxndf"><input type="text" id="gxdn" placeholder="Nueva deuda" aria-label="Nueva deuda"><input type="number" id="gxdq" min="1" max="48" placeholder="Cuotas" aria-label="Cantidad de cuotas"><input type="number" id="gxdv" min="0" step="1" placeholder="$ Cuota" aria-label="Monto de la cuota"><input type="month" id="gxdm" min="2026-01" value="2027-${pad(m+1)}" aria-label="Primera cuota"><button class="btn">Agregar</button></form></div>
+ </div></div>
  ${gxErr?`<p class="lbl" style="margin-top:10px">${esc(gxErr)}</p>`:''}`;
  if(keep)for(const k in keep){const el=$(k);if(el)el.value=keep[k]}
  if(fid&&GXKEEP.includes(fid))$(fid)?.focus({preventScroll:true});
@@ -2296,8 +2381,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#gxcan')){gxEdit=null;gxReset=true;rGastos(true)}
  if(e.target.closest('#gxre')){gxErr='';rGastos()}
  const ed=e.target.closest('.gxe');if(ed){const M=GX['m'+gxm],i=+ed.dataset.i,r=M.rows[i];gxEdit={m:gxm,i,f:r[0],c:r[1]||'',d:r[2]||'',v:num(r[3]),p:r[4]||'',q:r[5]||''};gxReset=true;rGastos(true);$('gxde')?.focus()}
- const del=e.target.closest('.gxx');if(del&&mcp){const m=gxm,M=GX['m'+m],i=+del.dataset.i,r=M.t+3+i,old=M.rows[i].slice(),lk='mv:'+r;if(gLocks.has(lk))return;gLocks.add(lk);del.disabled=true;let ok=false;
-  gdo(async()=>{await gput(`Movimientos!A${r}:F${r}`,[['','','','','','']]);gxEdit=null;ok=true},'').finally(()=>{gLocks.delete(lk);if(ok)toast('Movimiento borrado',()=>gdo(async()=>{const t=gtop(m),rows=await gget(`Movimientos!A${t+3}:A${t+43}`);let j=r-t-3;if(rows[j]&&rows[j][0]){j=0;while(j<41&&rows[j]&&rows[j][0])j++;if(j>=41)throw new Error('Ese mes ya tiene 41 movimientos en la planilla')}await gput(`Movimientos!A${t+3+j}:F${t+3+j}`,[[old[0]||'',old[1]||'',old[2]||'',num(old[3]),old[4]||'',old[5]||'']])},'Movimiento restaurado'))})}});
+ const del=e.target.closest('.gxx');if(del&&mcp){del.disabled=true;gDelMov(+del.dataset.i,'Movimiento borrado')}});
 const gput=(range,values)=>mcp.callTool('Google Sheets','update_values',{spreadsheetId:GSID,range,values});
 let gxAdding=false;
 function gdo(fn,ok){return gQueue(fn,ok)}
@@ -2336,14 +2420,27 @@ document.addEventListener('submit',e=>{if(!mcp)return;
    if(first>=0&&first<j){await gput(`Deudas!A${12+j}:E${12+j+q-1}`,rows.map(()=>['','','','','']));throw new Error('Esa deuda ya estaba cargada')}
    if(i<5){const a2=await gget('Deudas!A4:A8');if(!a2.some(r=>String(r[0]||'').trim().toLowerCase()===n.toLowerCase())){let i2=0;while(i2<5&&a2[i2]&&a2[i2][0])i2++;if(i2<5)await gput(`Deudas!A${4+i2}`,[[n]])}}},'Deuda agregada')}});
 document.addEventListener('submit',e=>{if(e.target.id!=='gxf')return;e.preventDefault();if(!mcp)return;
- const d=$('gxd').value,v=+$('gxv').value;if(!d||!v)return;const m=+d.slice(5,7)-1,E=gxEdit,vals=[`${d.slice(8,10)}/${d.slice(5,7)}/${d.slice(0,4)}`,$('gxc').value,$('gxde').value.trim(),v,$('gxp2').value,$('gxq').value?String(+$('gxq').value):''];
- if(E){gxReset=true;gform(e.target,async()=>{let r;if(E.m===m)r=gtop(m)+3+E.i;else r=await gfree(m);
-  await gput(`Movimientos!A${r}:F${r}`,[vals]);if(E.m!==m){const o=gtop(E.m)+3+E.i;await gput(`Movimientos!A${o}:F${o}`,[['','','','','','']]);await gload(E.m,true)}
-  gxm=m;gxEdit=null;gxReset=true},'Movimiento actualizado');return}
- const key=JSON.stringify(vals),now=Date.now();if(gxLast.k===key&&now-gxLast.t<4000)return;gxLast={k:key,t:now};
- $('gxde').value='';$('gxv').value='';$('gxq').value='';
- gdo(async()=>{try{const r=await gfree(m);await gput(`Movimientos!A${r}:F${r}`,[vals]);gxm=m}catch(err){gxLast={k:'',t:0};if($('gxde')&&!$('gxde').value&&!$('gxv').value){$('gxde').value=vals[2];$('gxv').value=v;$('gxq').value=vals[5]}throw err}},'Movimiento agregado')});
+ const v=+$('gxv').value,c=$('gxc').value,m=gxm,E=gxEdit;if(!v){$('gxv').focus();return}if(!c){toast('Tocá la categoría');return}
+ const day=+$('gxday').value||1,vals=[`${pad(day)}/${pad(m+1)}/2027`,c,$('gxde').value.trim(),v,$('gxp2').value,$('gxq').value?String(+$('gxq').value):''];
+ if(E){gxReset=true;gform(e.target,async()=>{const r=gtop(E.m)+3+E.i;await gput(`Movimientos!A${r}:F${r}`,[vals]);gxEdit=null;gxReset=true},'Movimiento actualizado');return}
+ const keep={v:$('gxv').value,d:$('gxde').value,q:$('gxq').value};
+ $('gxv').value='';$('gxde').value='';$('gxq').value='';$('gxc').value='';
+ gAddMov(m,vals,`${c}: ${money(v)} guardado`,()=>{if($('gxv')&&!$('gxv').value){$('gxv').value=keep.v;$('gxde').value=keep.d;$('gxq').value=keep.q}})});
 let gxLast={k:'',t:0};
+function gDelMov(i,msg){const m=gxm,M=GX['m'+m],r=M.t+3+i,old=M.rows[i].slice(),lk='mv:'+r;if(gLocks.has(lk))return;gLocks.add(lk);let ok=false;
+  gdo(async()=>{await gput(`Movimientos!A${r}:F${r}`,[['','','','','','']]);gxEdit=null;ok=true},'').finally(()=>{gLocks.delete(lk);if(ok)toast(msg,()=>gdo(async()=>{const t=gtop(m),rows=await gget(`Movimientos!A${t+3}:A${t+43}`);let j=r-t-3;if(rows[j]&&rows[j][0]){j=0;while(j<41&&rows[j]&&rows[j][0])j++;if(j>=41)throw new Error('Ese mes ya tiene 41 movimientos en la planilla')}await gput(`Movimientos!A${t+3+j}:F${t+3+j}`,[[old[0]||'',old[1]||'',old[2]||'',num(old[3]),old[4]||'',old[5]||'']])},'Movimiento restaurado'))})}
+function gAddMov(m,vals,okMsg,restore){const key=JSON.stringify(vals),now=Date.now();if(gxLast.k===key&&now-gxLast.t<4000)return false;gxLast={k:key,t:now};
+  gdo(async()=>{try{const r=await gfree(m);await gput(`Movimientos!A${r}:F${r}`,[vals]);gxm=m}catch(err){gxLast={k:'',t:0};restore&&restore();throw err}},okMsg);return true}
+document.addEventListener('click',e=>{const c=e.target.closest('.gnchip');if(!c||!mcp)return;e.preventDefault();$('gxc').value=c.dataset.c;
+  if(gxEdit){document.querySelectorAll('.gnchip').forEach(x=>x.classList.toggle('sel',x===c));return}
+  if(!(+$('gxv').value>0)){$('gxv').focus();$('gxv').closest('.gnamt')?.classList.add('need');toast('Poné el monto y después tocá la categoría');return}
+  $('gxf').requestSubmit()});
+document.addEventListener('input',e=>{if(e.target.id==='gxv')e.target.closest('.gnamt')?.classList.remove('need')});
+document.addEventListener('click',e=>{const f=e.target.closest('.gnfx');if(!f||!mcp)return;const m=gxm,c=f.dataset.c;
+  if(f.classList.contains('on')){if(f.dataset.i==='')return;f.classList.remove('on');f.setAttribute('aria-pressed','false');gDelMov(+f.dataset.i,c+' sin marcar');return}
+  const b=+f.dataset.b;if(!b){toast('Poné el monto previsto de '+c+' en Categorías y montos previstos');return}
+  const t=T0(),d=t.getMonth()===m&&t.getFullYear()===2027?t.getDate():1;f.classList.add('on');f.setAttribute('aria-pressed','true');f.dataset.i='';
+  gAddMov(m,[`${pad(d)}/${pad(m+1)}/2027`,c,'',b,'Transferencia',''],c+' pagado')});
 async function gfree(m){const t=gtop(m),rows=await gget(`Movimientos!A${t+3}:A${t+43}`);let i=0;while(i<41&&rows[i]&&rows[i][0])i++;if(i>=41)throw new Error('Ese mes ya tiene 41 movimientos en la planilla');return t+3+i}
 /* ---------- AHORRO ---------- */
 function rAhorro(){
