@@ -39,7 +39,7 @@ async function api(url,opt={}){
   let t=await token();
   let r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+t,'Content-Type':'application/json'}});
   if(r.status===401){tok=null;tokExp=0;localStorage.removeItem('mi2027:tok');t=await token();r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+t,'Content-Type':'application/json'}})}
-  if(!r.ok)throw new Error('google '+r.status);
+  if(!r.ok){let d='';try{d=(await r.json())?.error?.message||''}catch(e){}throw Object.assign(new Error('google '+r.status),{status:r.status,detail:d})}
   return r.status===204?{}:r.json();
 }
 const S4='https://sheets.googleapis.com/v4/spreadsheets/';
@@ -55,6 +55,8 @@ const mcp={async callTool(server,tool,a){
   }
   if(server==='Google Sheets'&&tool==='get_values'){const r=await api(S4+a.spreadsheetId+'/values/'+enc(a.range));return{payload:{values:r.values||[]}}}
   if(server==='Google Sheets'&&tool==='update_values'){const r=await api(S4+a.spreadsheetId+'/values/'+enc(a.range)+'?valueInputOption=USER_ENTERED',{method:'PUT',body:JSON.stringify({range:a.range,majorDimension:'ROWS',values:a.values})});return{payload:r}}
+  if(server==='Google Sheets'&&tool==='ensure_rows'){const m=await api(S4+a.spreadsheetId+'?fields='+enc('sheets.properties(sheetId,title,gridProperties.rowCount)'));const sh=(m.sheets||[]).map(x=>x.properties).find(p=>p.title===a.sheet);if(!sh)throw new Error('No encuentro la hoja '+a.sheet);const have=sh.gridProperties?.rowCount||0;
+    if(have<a.rows)await api(S4+a.spreadsheetId+':batchUpdate',{method:'POST',body:JSON.stringify({requests:[{appendDimension:{sheetId:sh.sheetId,dimension:'ROWS',length:a.rows-have}}]})});return{payload:{rowCount:Math.max(have,a.rows)}}}
   throw Object.assign(new Error('herramienta no disponible'),{code:'server_not_connected'});
 }};
 
