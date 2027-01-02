@@ -1355,6 +1355,14 @@ section#lectura .ph{margin-bottom:0}
 .pelsg b{display:block;font-size:17px;font-weight:600}
 .pelsg span{font-size:12px;color:#6b7280}
 @media(max-width:700px){.pelx .btn{flex:1;justify-content:center}.pelsg{grid-template-columns:1fr auto}.pelsg>div{grid-column:1/-1}}
+
+#hpasos{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+#hpasos:empty{display:none}
+.hps{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e7e9ee;border-radius:14px;padding:0 6px 0 14px;height:46px}
+.hps span{font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#2D3A47}
+.hps input{width:110px;border:0!important;background:none!important;box-shadow:none!important;height:auto!important;font:italic 400 24px/1 "Instrument Serif",serif;color:#2D3A47;padding:0 6px;outline:0;-moz-appearance:textfield}
+.hps input::-webkit-outer-spin-button,.hps input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hpst{font:400 13px "Inter Tight",sans-serif;color:#6b7480}.hpst b{font:italic 400 20px "Instrument Serif",serif;color:#2D3A47}
 </style>
 </head>
 <body>
@@ -1388,7 +1396,7 @@ section#lectura .ph{margin-bottom:0}
    <h2 class="hx-t">¿Cómo me siento?</h2><div class="moods2" id="moods"></div><p class="hx-ml lbl" id="moodl"></p>
    <div class="hx-2 hx-2b">
     <div><div class="hx-sub"><h3>Agua</h3><span class="lbl" id="waterl"></span></div><div class="drops" id="drops"></div></div>
-    <div><div class="hx-sub"><h3>Hábitos de hoy</h3><span class="lbl" id="habl"></span></div><div class="hchips" id="hchips"></div></div>
+    <div><div class="hx-sub"><h3>Hábitos de hoy</h3><span class="lbl" id="habl"></span></div><div class="hchips" id="hchips"></div><div id="hpasos"></div></div>
    </div>
   </div>
   <div class="hx-sec hx-3">
@@ -1584,9 +1592,11 @@ function rHoy(){
  const H2=habits(),hd=H2.filter(x=>d[x.id]).length;
  $('hchips').innerHTML=H2.map((x,j)=>`<button class="hc" data-h="${esc(x.id)}" aria-pressed="${!!d[x.id]}" style="--hc:${hcol(x,j)}">${hicon(x)}${esc(x.name)}</button>`).join('');
  $('habl').innerHTML=`<b>${hd}</b> de ${H2.length}`;
+ {const el=$('hpasos'),cw=H2.find(x=>x.id==='steps'||/camin/i.test(x.name));if(!cw){el.innerHTML=''}else if(!el.contains(document.activeElement)){const mk=cur.slice(0,7),tot=Object.entries(S.days).filter(([k,v])=>k.slice(0,7)===mk&&+v.pasos>0).reduce((a,[k,v])=>a+ +v.pasos,0);el.innerHTML=`<label class="hps"><span>Pasos</span><input type="number" inputmode="numeric" min="0" step="100" id="pasosi" value="${d.pasos||''}" placeholder="0"></label>${tot?`<span class="hpst"><b>${tot.toLocaleString('es-AR')}</b> en ${MES[dt.getMonth()]}</span>`:''}`}}
  $('ht').innerHTML=monthTracker(dt.getFullYear(),dt.getMonth());requestAnimationFrame(()=>{const w=document.querySelector('#ht .mt'),t=w&&w.querySelector('th.today');if(w&&t&&innerWidth<=700&&!w.dataset.sc){w.dataset.sc=1;w.scrollLeft=Math.max(0,t.offsetLeft-150)}});rHlec();rHcic();rHmeta();rHfecha();rCdown();
  need(monday(dt),addD(monday(dt),7));const [gy,gm,gd]=cur.split('-').map(Number);$('gopen').href=`https://calendar.google.com/calendar/r/day/${gy}/${gm}/${gd}`;$('gcal').innerHTML=agendaList(cur);{const t=`${MES[dt.getMonth()].toUpperCase()} 2027 <i>✿</i> ${DIA[dt.getDay()].toUpperCase()} ${dt.getDate()} <i>✿</i> `;$('hband').innerHTML=`<span>${t.repeat(8)}</span>`}rWork();{const w=workOf(cur),L=ownEv(cur).find(e=>/🪼/.test(e.t));$('hstatus').innerHTML=w.off?`<span class="hst off">🪼 ${L?esc(L.t.replace(/^🪼\s*/,'')):'Día libre'}</span>`:`<span class="hst">🪿 Trabajo ${w.from.replace(/^0/,'')} a ${w.to.replace(/^0/,'')}</span>`}
 }
+$('hpasos').addEventListener('change',e=>{if(!loaded||e.target.id!=='pasosi')return;const n=Math.max(0,Math.round(+e.target.value||0)),d=day(cur),cw=habits().find(x=>x.id==='steps'||/camin/i.test(x.name));d.pasos=n||0;if(cw&&n>0)d[cw.id]=true;save('days',cur);e.target.blur();rHoy()});
 $('note').addEventListener('input',e=>{if(!loaded)return;day(cur).note=e.target.value;save('days',cur)});
 $('drops').onclick=e=>{const b=e.target.closest('.drop');if(!b||!loaded)return;const d=day(cur),w=+b.dataset.w;d.water=d.water===w?w-1:w;save('days',cur);rHoy()};
 $('moods').onclick=e=>{const b=e.target.closest('.m2');if(!b||!loaded)return;const d=day(cur);d.mood=d.mood===b.dataset.m?'':b.dataset.m;save('days',cur);rHoy()};
