@@ -1537,6 +1537,13 @@ section#lectura .ph{margin-bottom:0}
 #journal .jn-hback{background:none;border:0;font:500 13px "Inter Tight",sans-serif;color:#6b7480;cursor:pointer;padding:6px 0}
 #journal .jn-bar .btn.jn-hback{background:#2D3A47;color:#fff;padding:12px 22px;border-radius:999px}
 #journal span.jn-chip{cursor:default}
+#journal .jn-mo{margin-top:14px}
+#journal .jn-mh{font:400 28px/1 "Reenie Beanie",cursive;color:#B46A72;margin:6px 0 4px}
+#journal .jn-pi,#journal .jn-hi{display:flex!important;justify-content:space-between;align-items:center;width:100%;padding:0 4px!important;height:48px;border:0;border-bottom:1px solid #eceef1;background:none;cursor:pointer;color:#2D3A47;text-align:left}
+#journal .jn-pi span{font:500 15px "Inter Tight",sans-serif}
+#journal .jn-pi i{font-style:normal;color:#B46A72;font-size:18px}
+#journal .jn-pi:hover span{color:#B46A72}
+#journal .jn-pl{border-top:0!important}
 #journal .jn-flow .jn-hl{align-self:flex-start}
 @media(max-width:800px){#journal .jn-sheet{padding:26px 18px 26px 44px}#journal .jn-flow{padding:22px 18px 26px 44px}#journal .jn-sheet::before,#journal .jn-flow::before{left:-18px}#journal .jn-hl{font-size:26px}#journal .jn-sob{grid-template-columns:1fr}#journal .jn-bow{left:14px;width:50px}}
 </style>
@@ -2483,6 +2490,7 @@ let jv='home',jstep=0,jread=null;
 const JD=id=>S.journal[id]||(S.journal[id]={});
 const JH=()=>habits().find(x=>x.id==='journal'||/journal/i.test(x.name));
 const jfmt=k=>{const d=parse(k);return `${DIA[d.getDay()][0].toUpperCase()+DIA[d.getDay()].slice(1)} ${d.getDate()} de ${MES[d.getMonth()]}`};
+const jlong=k=>{const d=parse(k);return `${d.getDate()} de ${MES[d.getMonth()]}`};
 const jshort=k=>{const d=parse(k);return `${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`};
 const jq2t=id=>{if(id[0]==='f')return JFIX[+id[1]-1];const [th,i]=id.split(':');return JB[th]?.[+i]||''};
 function jUsed(){const u=new Set();for(const [id,o] of Object.entries(S.journal))if(id.startsWith('p-'))for(const q of o.qs||[])u.add(q.id);return u}
@@ -2522,15 +2530,15 @@ function rJournal(){const el=$('jx');if(el.contains(document.activeElement)&&doc
  const TOP='<div class="jn-top"><button class="jn-back">‹ Volver al Journal</button></div>';
  if(jv==='sobre'){const O=S.journal.sobremi||{};el.innerHTML=`<div class="jn-flow jn-wide">${TOP}<div class="jn-hand">primera página de 2027</div><h3 class="jn-hl">Sobre mí</h3><div class="jn-sob">${JSOB.map(([f,t,p])=>`<label><b>${t}</b><textarea class="jn-f" data-f="${f}" placeholder="${p}">${esc(O[f]||'')}</textarea></label>`).join('')}</div></div>`;el.querySelectorAll('.jn-f').forEach(jfit);return}
  if(jv==='lista'){const L=S.journal.listas?.dejar||[];el.innerHTML=`<div class="jn-flow">${TOP}<div class="jn-hand">mi lista</div><h3 class="jn-hl">Cosas que quiero dejar de hacer</h3><form class="jn-add"><input class="jn-in" placeholder="Sumar una…" maxlength="140"><button class="btn">Sumar</button></form><ul class="jn-ls">${L.map((x,i)=>`<li class="${x.ok?'ok':''}"><button class="jn-ck" data-i="${i}" aria-label="Lo dejé"></button><span>${esc(x.t)}</span><time>${jshort(x.d)}</time><button class="jn-del" data-i="${i}" aria-label="Sacar">×</button></li>`).join('')}</ul></div>`;return}
- if(jv==='hijo'){const H=jHijos();el.innerHTML=`<div class="jn-flow">${TOP}<div class="jn-hand">para cuando llegue</div><h3 class="jn-hl">Cartas a mi futuro hijo o hija</h3><button class="btn jn-hnew">Nueva carta ›</button><div class="jn-pl jn-hl2">${H.map(h=>`<button class="jn-pi jn-hi" data-id="${esc(h.id)}"><time>${jshort(h.d)}</time><p>${esc(h.txt||'')}</p><em></em></button>`).join('')}</div></div>`;return}
+ if(jv==='hijo'){const H=jHijos();el.innerHTML=`<div class="jn-flow">${TOP}<div class="jn-hand">para cuando llegue</div><h3 class="jn-hl">Cartas a mi futuro hijo o hija</h3><button class="btn jn-hnew">Nueva carta ›</button><div class="jn-pl jn-hl2">${H.map(h=>`<button class="jn-pi jn-hi" data-id="${esc(h.id)}"><span>Carta del ${jlong(h.d)}</span><i>›</i></button>`).join('')}</div></div>`;return}
  if(jv==='hijo1'){const h=S.journal[jcur]||{};el.innerHTML=`<div class="jn-flow"><div class="jn-top"><button class="jn-hback">‹ Volver a las cartas</button></div><div class="jn-k">Carta · ${jfmt(h.d||tk)}</div><h2>Para mi futuro hijo o hija</h2><textarea class="jn-t jn-h" placeholder="Escribí acá…">${esc(h.txt||'')}</textarea><div class="jn-bar"><span></span><span></span><button class="btn jn-hback">Guardar y cerrar</button></div></div>`;jfit(el.querySelector('.jn-t'));return}
- if(jv==='read'){const h=jSheets().find(x=>x.id===jread);if(!h){jv='home';return rJournal()}el.innerHTML=`<div class="jn-flow"><div class="jn-top"><button class="jn-back">‹ Volver al Journal</button></div><div class="jn-k">${esc(h.lab)}</div><h2>${jfmt(h.k)}</h2><div class="jn-read">${h.qa.map(([q,a])=>`<div><b>${esc(q)}</b><p>${esc(a).replace(/\n/g,'<br>')}</p></div>`).join('')}</div></div>`;return}
+ if(jv==='read'){const hs=jSheets().filter(x=>x.k===jread);if(!hs.length){jv='home';return rJournal()}const h={k:jread,qa:hs.flatMap(x=>x.qa)};el.innerHTML=`<div class="jn-flow"><div class="jn-top"><button class="jn-back">‹ Volver al Journal</button></div><div class="jn-hand">días anteriores</div><h3 class="jn-hl">Respuestas del ${jlong(h.k)}</h3><div class="jn-read">${h.qa.map(([q,a])=>`<div><b>${esc(q)}</b><p>${esc(a).replace(/\n/g,'<br>')}</p></div>`).join('')}</div></div>`;return}
  const am=Object.values((S.journal.amor||{}).a||{}).filter(v=>String(v).trim()).length,O=S.journal.sobremi||{},sob=JSOB.filter(([f])=>String(O[f]||'').trim()).length,LD=S.journal.listas?.dejar||[],HJ=jHijos(),cd=Object.values((S.journal.carta||{}).a||{}).filter(v=>String(v).trim()).length;
  const o=jToday(),done=o.qs.filter((_,i)=>String(o.a?.[i]||'').trim()).length,C=S.journal.carta||{},W=S.journal['w-'+key(monday(T0()))]||{},wd=JDOM.filter((_,i)=>String(W['a'+(i+1)]||'').trim()).length,dl=Math.max(0,Math.round((new Date(2027,11,31)-parse(tk))/864e5));
  const SH=jSheets();
  el.innerHTML=`<div class="jn-g"><div class="jn-sheet">${JBOW}<div class="jn-hand">${jfmt(tk).toLowerCase()}</div><h3 class="jn-hl">Preguntas de hoy</h3>${JSTAR}<p class="jn-st">${done?`${done} de ${o.qs.length} respondidas`:`${o.qs.length} preguntas, una por vez. Podés saltear o seguir más tarde.`}</p><button class="btn jn-go">${done?'Seguir':'Empezar'} ›</button>
   
-  <div class="jn-past"><span class="jn-kk">Hojas anteriores</span>${SH.length?`<div class="jn-pl">${SH.map(h=>`<button class="jn-pi" data-id="${esc(h.id)}"><time>${jshort(h.k)}</time><p>${esc(h.qa[0][1])}</p><em>${esc(h.lab)}</em></button>`).join('')}</div>`:'<p class="jn-empty">Acá van a quedar tus hojas de cada día.</p>'}</div></div>
+  <div class="jn-past"><span class="jn-kk">Días anteriores</span>${SH.length?(()=>{const ks=[...new Set(SH.map(h=>h.k))],G={};ks.forEach(k=>{const m=k.slice(0,7);(G[m]=G[m]||[]).push(k)});return Object.entries(G).map(([m,l])=>`<div class="jn-mo"><div class="jn-mh">${MES[+m.slice(5)-1]}</div>${l.map(k=>`<button class="jn-pi" data-k="${k}"><span>Respuestas del ${jlong(k)}</span><i>›</i></button>`).join('')}</div>`).join('')})():'<p class="jn-empty">Acá van a quedar tus días.</p>'}</div></div>
   <div class="jn-side"><button class="jn-mini jn-amo"><span class="jn-kk">Recorrido</span><b>Amor propio</b><span>${am?`${am} de 21 · parte ${Math.min(3,Math.floor(am/7)+1)} de 3`:'Descubrir, entender, aceptar. En varios días.'}</span><i>${am?'Seguir':'Empezar'} ›</i></button>
   <button class="jn-mini jn-dom"><span class="jn-kk">Cierre del domingo</span><b>Qué aprendí, qué me costó, qué cambio</b><span>${wd?`${wd} de 3 esta semana`:'Cinco minutos, el domingo.'}</span><i>${wd?'Seguir':'Escribir el cierre'} ›</i></button>
   <button class="jn-mini jn-car"><span class="jn-kk">Carta a mí</span><b>Para abrir el 31 de diciembre</b><span>${cd?`${cd} de 10 · faltan ${dl} días`:(C.txt?`Empezada el ${jshort(C.d||tk)} · faltan ${dl} días`:'Diez preguntas, una por vez.')}</span><i>${cd||C.txt?'Seguir':'Escribir la carta'} ›</i></button>
@@ -2557,7 +2565,7 @@ $('jx').addEventListener('click',e=>{const t=e.target;
  const hi=t.closest('.jn-hi');if(hi){jcur=hi.dataset.id;jgo('hijo1');return}
  const ck=t.closest('.jn-ck');if(ck&&loaded){const x=S.journal.listas.dejar[+ck.dataset.i];x.ok=!x.ok;save('journal','listas',0);rJournal();return}
  const dl=t.closest('.jn-del');if(dl&&loaded){S.journal.listas.dejar.splice(+dl.dataset.i,1);save('journal','listas',0);rJournal();return}
- const pi=t.closest('.jn-pi');if(pi){jread=pi.dataset.id;jgo('read');return}
+ const pi=t.closest('.jn-pi:not(.jn-hi)');if(pi){jread=pi.dataset.k;jgo('read');return}
  const d=t.closest('.jn-dots button');if(d){document.activeElement?.blur();jstep=+d.dataset.i;rJournal();return}
  if(t.closest('.jn-prev')){document.activeElement?.blur();jstep=Math.max(0,jstep-1);rJournal();return}
  if(t.closest('.jn-next')||t.closest('.jn-skip')){const n=jv==='dom'?3:jv==='carta'?10:jv==='amor'?21:jToday().qs.length;if(jstep>=n-1){jgo('home');return}document.activeElement?.blur();jstep++;rJournal();return}
