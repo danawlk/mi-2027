@@ -1378,7 +1378,7 @@ section#lectura .ph{margin-bottom:0}
 .trk .camf{margin:10px 22px 18px;font:400 13px "Inter Tight",sans-serif;color:#6b7480}
 .trk .camf b{color:#2D3A47;font-weight:600}
 @media(max-width:700px){.trk .camg{gap:4px;padding:8px 12px}.trk .camd svg{width:42px;height:42px}.trk .camd text{font-size:13px}.trk .camd input{height:32px;font-size:11px;padding:0 1px;letter-spacing:-.02em}.trk .camd small{font-size:10px}}
-.trk .tgoal{width:64px;height:28px;border:1px solid #e7e9ee!important;border-radius:8px!important;background:#fff!important;text-align:center;font:500 13px "Inter Tight",sans-serif;color:#2D3A47;padding:0 4px;-moz-appearance:textfield}.trk .tgoal::-webkit-inner-spin-button{-webkit-appearance:none}
+.trk .tgoal{width:56px;height:24px;font-size:12px!important;border:1px solid #e7e9ee!important;border-radius:8px!important;background:#fff!important;text-align:center;font:500 13px "Inter Tight",sans-serif;color:#2D3A47;padding:0 4px;-moz-appearance:textfield}.trk .tgoal::-webkit-inner-spin-button{-webkit-appearance:none}
 
 #journal .jg{display:grid;grid-template-columns:1.15fr 1.15fr .8fr;gap:16px;margin-top:6px}
 #journal .jcard{border-radius:20px;padding:22px 24px;background:#f3f4f6;position:relative}
@@ -1432,6 +1432,20 @@ section#lectura .ph{margin-bottom:0}
 #journal .jwn span{white-space:nowrap}
 @media(max-width:700px){#journal .jdom .jh{flex-wrap:wrap;gap:8px}#journal .jwn{font-size:16px}#journal .jwn .icon{width:34px;height:34px}}
 
+
+.trks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.trk .cam{margin-top:0!important;height:100%}
+.trk .hlh{padding-top:16px!important;padding-bottom:10px!important}
+.trk .hlh h3{font-size:18px!important}
+.trk .camw{gap:6px!important;font-size:12px!important}.trk .camw .icon{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:0!important;border-radius:50%!important;flex:none}
+.trk .camg{gap:4px!important;padding:6px 16px 2px!important}
+.trk .camd{gap:5px!important}
+.trk .camd small{font-size:10px!important}
+.trk .camd svg{width:40px!important;height:40px!important}
+.trk .camd text{font-size:13px!important}
+.trk .camd input{height:32px!important;font-size:12px!important;padding:0 1px!important;border-radius:8px!important}
+.trk .camf{margin:8px 16px 14px!important;font-size:12px!important}
+@media(max-width:900px){.trks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1493,8 +1507,7 @@ section#lectura .ph{margin-bottom:0}
  <section id="habitos" hidden>
   <div class="ph"><div><h1>Hábitos <em>2027</em></h1></div><div class="tools"><button class="btn" id="nhb">Nuevo hábito</button></div></div>
   <div id="hsum"></div>
-  <div id="hcam" class="trk"></div>
-  <div id="hsen" class="trk"></div>
+  <div class="trks"><div id="hcam" class="trk"></div><div id="hsen" class="trk"></div></div>
   <div id="heats"></div>
  </section>
 
