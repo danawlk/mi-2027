@@ -2698,7 +2698,10 @@ const lt=setTimeout(()=>{if(!loaded)$('status').textContent='No se pudieron carg
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}))</script>
+<script>if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller,pend=false;const busy=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};const go=()=>{if(busy()&&!document.hidden){pend=true;return}location.reload()};
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)go();had=true});
+document.addEventListener('focusout',()=>{if(pend)setTimeout(()=>{if(pend&&!busy())location.reload()},1500)});
+addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{setInterval(()=>r.update(),3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}))}</script>
 <script>(()=>{const a=document.querySelector('aside'),h=document.getElementById('hamb');h.onclick=()=>a.classList.toggle('open');document.getElementById('nav').addEventListener('click',e=>{if(e.target.closest('button'))a.classList.remove('open')});const lab=()=>{const b=document.querySelector('#nav button[aria-current=true]');document.getElementById('hambl').textContent=b?b.textContent.trim():'Menú'};new MutationObserver(lab).observe(document.getElementById('nav'),{subtree:true,attributes:true});lab()})()</script>
 </body>
 </html>
