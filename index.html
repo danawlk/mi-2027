@@ -1489,7 +1489,7 @@ const monday=d=>addD(d,-((d.getDay()+6)%7));
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const money=n=>'$'+Math.round(n||0).toLocaleString('es-AR');
-const MOODL=[['feliz','Feliz',5],['entusiasmada','Entusiasmada',5],['animada','Animada',4],['normal','Normal',3],['estresada','Estresada',2],['triste','Triste',1],['enojada','Enojada',1]];
+const MOODL=[['feliz','Feliz',5],['entusiasmada','Entusiasmada',5],['animada','Animada',4],['normal','Normal',3],['reflexiva','Reflexiva',3],['estresada','Estresada',2],['triste','Triste',1],['enojada','Enojada',1]];
 const cat=(f,sz)=>`<img class="cat" src="img/gatos/${f}.png" alt="" width="${sz}" height="${sz}">`;
 const MOODS=MOODL.map(m=>m[1]);
 const AREAS=['Salud','Plata','Trabajo','Hogar','Pareja','Familia','Aprendizaje','Paz mental'];
@@ -1516,7 +1516,7 @@ async function flush(col,id){
  catch(e){$('status').textContent='No se pudo guardar. Revisá tu conexión.'}
  busy[k]=0;if(again[k]){again[k]=0;flush(col,id)}else delete pend[k]
 }
-const day=k=>{const d=S.days[k]||(S.days[k]={top3:['','',''],tasks:[],water:0,mood:'',note:''});if(!Array.isArray(d.tasks))d.tasks=[];if(!d.top3)d.top3=['','',''];return d};
+const day=k=>{const d=S.days[k]||(S.days[k]={top3:['','',''],tasks:[],water:0,mood:'',note:''});if(!Array.isArray(d.tasks))d.tasks=[];if(!d.top3)d.top3=['','',''];if(!(+d.water>=0))d.water=0;return d};
 
 /* ---------- toast undo ---------- */
 let undoFn=null,tt;
