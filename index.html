@@ -1547,10 +1547,20 @@ section#lectura .ph{margin-bottom:0}
 #journal .jn-g3{display:grid;grid-template-columns:.8fr 1fr 1.3fr;gap:36px}
 #journal .jn-g3 .jn-hand{font-size:26px;margin-bottom:4px}
 #journal .jn-ir em.ok{font-size:15px;font-weight:700}
-#journal .jn-dom:not(.jn-on){opacity:.55}
 #journal .jn-dom.jn-on span{background:#F8D4DA;padding:0 6px;border-radius:3px}
+#journal .jn-sec{padding:26px 0;border-top:1px dashed #f0dde2}
+#journal .jn-day{border-top:0;padding-top:4px}
+#journal .jn-sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+#journal .jn-sh .jn-hl{margin:0!important;font-size:26px!important}
+#journal .jn-sh .jn-hl.jn-big{font-size:40px!important}
+#journal .jn-sh .jn-hand{font-size:24px}
+#journal .jn-two{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;border-top:1px dashed #f0dde2}
+#journal .jn-two>.jn-sec{border-top:0}
+#journal .jn-three{display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px}
+#journal .jn-three .jn-hand{font-size:22px;color:#6b7480;margin-top:6px}
+#journal .jn-prev2{padding-bottom:0}
 #journal .jn-mo .jn-mh{font-size:22px;margin:10px 0 0;color:#6b7480}
-@media(max-width:800px){#journal .jn-star{top:12px;right:14px;width:18px}#journal .jn-sheet>.jn-hand{padding-right:18px}#journal .jn-ix,#journal .jn-g3{grid-template-columns:1fr}#journal .jn-g3{gap:18px}#journal .jn-ir span{font-size:23px!important}}
+@media(max-width:800px){#journal .jn-star{top:12px;right:14px;width:18px}#journal .jn-sheet>.jn-hand{padding-right:18px}#journal .jn-ix,#journal .jn-g3,#journal .jn-two,#journal .jn-three{grid-template-columns:1fr}#journal .jn-two>.jn-sec+.jn-sec{border-top:1px dashed #f0dde2!important}#journal .jn-sh .jn-hl.jn-big{font-size:32px!important}#journal .jn-g3{gap:18px}#journal .jn-ir span{font-size:23px!important}}
 #journal .jn-head{display:grid;grid-template-columns:1fr minmax(260px,38%);gap:28px;align-items:end}
 #journal .jn-head .jn-mes{flex-direction:column;align-items:stretch;gap:4px;margin:0;padding:16px 18px;border-radius:14px;background:#fbe7ec}
 #journal .jn-head .jn-mf{width:100%;min-width:0}
@@ -2532,11 +2542,14 @@ const JB={"voz": ["¿Qué me digo cuando pasa esto?", "¿De dónde viene esa voz
 const JQ=['¿Qué aprendí hoy?','¿Qué me dio calma?','¿Qué me sacó energía?','¿De qué estoy orgullosa?','¿Qué agradezco?','¿Qué necesito soltar?'];
 const jq=k=>{const i=Math.round((parse(k)-new Date(2027,0,1))/864e5)%JQ.length;return JQ[i<0?0:i]};
 const JDOM=['¿Qué aprendí?','¿Qué me costó?','¿Qué cambio esta semana?'];
+const JMQ=['¿En qué crecí por dentro y en qué por fuera?','¿Qué repetí que ya no quiero repetir?','¿Qué me llevo para el mes que viene?'];
+const JTY={d:'Respuestas diarias',w:'Cierres de semana',m:'Cierres de mes'};
 let jv='home',jstep=0,jread=null;
 const JD=id=>S.journal[id]||(S.journal[id]={});
 const JH=()=>habits().find(x=>x.id==='journal'||/journal/i.test(x.name));
 const jfmt=k=>{const d=parse(k);return `${DIA[d.getDay()][0].toUpperCase()+DIA[d.getDay()].slice(1)} ${d.getDate()} de ${MES[d.getMonth()]}`};
 const jlong=k=>{const d=parse(k);return `${d.getDate()} de ${MES[d.getMonth()]}`};
+const jrl=h=>h.ty==='w'?`Semana al ${jlong(key(addD(parse(h.k),6)))}`:h.ty==='m'?`Cierre de ${MES[+h.k.slice(5,7)-1]}`:`Respuestas del ${jlong(h.k)}`;
 const jshort=k=>{const d=parse(k);return `${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`};
 const jq2t=id=>{if(id[0]==='f')return JFIX[+id[1]-1];const [th,i]=id.split(':');return JB[th]?.[+i]||''};
 function jUsed(){const u=new Set();for(const [id,o] of Object.entries(S.journal))if(id.startsWith('p-'))for(const q of o.qs||[])u.add(q.id);return u}
@@ -2558,16 +2571,18 @@ function jToday(){const tk=key(T0()),id='p-'+tk;let o=S.journal[id];if(!o?.qs?.l
 function jMark(k){const hb=JH();if(!hb)return;const o=S.journal['p-'+k]||{},on=Object.values(o.a||{}).some(v=>String(v).trim());const was=!!day(k)[hb.id];autoMark(k,hb.id,on);if(was!==!!day(k)[hb.id])save('days',k,800)}
 function jSheets(){const tk=key(T0()),L=[];
  for(const [id,o] of Object.entries(S.journal)){
-  if(id.startsWith('p-')&&id.slice(2)<tk){const qa=(o.qs||[]).map((q,i)=>[q.t,o.a?.[i]]).filter(x=>String(x[1]||'').trim());if(qa.length)L.push({k:id.slice(2),id,lab:o.th?JT[o.th]:'Preguntas',qa})}
-  else if(id.startsWith('d-')&&String(o.a||'').trim())L.push({k:id.slice(2),id,lab:'Pregunta del día',qa:[[jq(id.slice(2)),o.a]]})
-  else if(id.startsWith('w-')){const qa=JDOM.map((q,i)=>[q,o['a'+(i+1)]]).filter(x=>String(x[1]||'').trim());if(qa.length)L.push({k:id.slice(2),id,lab:'Cierre del domingo',qa})}}
- for(const [i,f] of (S.journal.frases?.list||[]).entries())L.push({k:f.d,id:'fr-'+i,lab:'Dar vuelta la frase',qa:[['Lo que me dije',f.bad],['Cómo me lo diría distinto',f.good]]});
+  if(id.startsWith('p-')&&id.slice(2)<tk){const qa=(o.qs||[]).map((q,i)=>[q.t,o.a?.[i]]).filter(x=>String(x[1]||'').trim());if(qa.length)L.push({k:id.slice(2),id,ty:'d',lab:'Preguntas',qa})}
+  else if(id.startsWith('d-')&&String(o.a||'').trim())L.push({k:id.slice(2),id,ty:'d',lab:'Pregunta del día',qa:[[jq(id.slice(2)),o.a]]})
+  else if(id.startsWith('w-')){const qa=JDOM.map((q,i)=>[q,o['a'+(i+1)]]).filter(x=>String(x[1]||'').trim());if(qa.length)L.push({k:id.slice(2),id,ty:'w',lab:'Cierre del domingo',qa})}
+  else if(id.startsWith('m-')){const qa=JMQ.map((q,i)=>[q,o['a'+(i+1)]]).filter(x=>String(x[1]||'').trim());if(qa.length)L.push({k:id.slice(2)+'-01',id,ty:'m',lab:'Cierre del mes',qa})}}
+ for(const [i,f] of (S.journal.frases?.list||[]).entries())L.push({k:f.d,id:'fr-'+i,ty:'d',lab:'Dar vuelta la frase',qa:[['Lo que me dije',f.bad],['Cómo me lo diría distinto',f.good]]});
  return L.sort((a,b)=>a.k<b.k?1:a.k>b.k?-1:0)}
 function rJournal(){const el=$('jx');if(el.contains(document.activeElement)&&document.activeElement.tagName==='TEXTAREA')return;
  const tk=key(T0());$('journal').classList.toggle('jfocus',jv!=='home');
- if(jv==='flow'||jv==='dom'||jv==='carta'||JREC[jv]){const dom=jv==='dom',wk=key(monday(T0()));let qs,ans,lab,canSw=false,old='';
+ if(jv==='flow'||jv==='dom'||jv==='mes'||jv==='carta'||JREC[jv]){const dom=jv==='dom',wk=key(monday(T0()));let qs,ans,lab,canSw=false,old='';
   if(jv==='carta'){const C=S.journal.carta||{};qs=JCAR;ans=JCAR.map((_,i)=>C.a?.[i]||'');lab=`Carta a mí · ${jstep+1} de 10 · se abre el 31 de diciembre`;if(C.txt&&jstep===0)old=`<div class="jn-old"><span class="jn-kk">Lo que ya escribiste</span><p>${esc(C.txt).replace(/\n/g,'<br>')}</p></div>`}
   else if(JREC[jv]){const r=JREC[jv],A=S.journal[jv]||{};qs=r.Q;ans=r.Q.map((_,i)=>A.a?.[i]||'');const p=r.pi[Math.min(jstep,r.Q.length-1)];lab=`${r.t} · Parte ${p+1} de ${r.P.length} · <span>${r.P[p][0]}</span>`}
+  else if(jv==='mes'){const M=S.journal['m-'+tk.slice(0,7)]||{};qs=JMQ;ans=JMQ.map((_,i)=>M['a'+(i+1)]||'');lab=`Cierre de ${MES[+tk.slice(5,7)-1]}`}
   else if(dom){const W=S.journal['w-'+wk]||{};qs=JDOM;ans=JDOM.map((_,i)=>W['a'+(i+1)]||'');lab='Cierre del domingo'}
   else{const o=jToday();qs=o.qs.map(q=>q.t);ans=qs.map((_,i)=>o.a?.[i]||'');const q=o.qs[jstep];canSw=q&&q.id[0]!=='f';lab=`Preguntas de hoy · ${jstep+1} de ${qs.length}${q&&q.id[0]!=='f'?' · <span>'+esc(JT[q.id.split(':')[0]])+'</span>':''}`}
   jstep=Math.min(jstep,qs.length-1);const last=jstep===qs.length-1;
@@ -2581,19 +2596,24 @@ function rJournal(){const el=$('jx');if(el.contains(document.activeElement)&&doc
  if(jv==='lista'){const L=S.journal.listas?.dejar||[];el.innerHTML=`<div class="jn-flow">${TOP}<div class="jn-hand">mi lista</div><h3 class="jn-hl">Cosas que quiero dejar de hacer</h3><form class="jn-add"><input class="jn-in" placeholder="Sumar una…" maxlength="140"><button class="btn">Sumar</button></form><ul class="jn-ls">${L.map((x,i)=>`<li class="${x.ok?'ok':''}"><button class="jn-ck" data-i="${i}" aria-label="Lo dejé"></button><span>${esc(x.t)}</span><time>${jshort(x.d)}</time><button class="jn-del" data-i="${i}" aria-label="Sacar">×</button></li>`).join('')}</ul></div>`;return}
  if(jv==='hijo'){const H=jHijos();el.innerHTML=`<div class="jn-flow">${TOP}<div class="jn-hand">para cuando llegue</div><h3 class="jn-hl">Cartas a mi futuro hijo o hija</h3><button class="btn jn-hnew">Nueva carta ›</button><div class="jn-pl jn-hl2">${H.map(h=>`<button class="jn-pi jn-hi" data-id="${esc(h.id)}"><span>Carta del ${jlong(h.d)}</span><i>›</i></button>`).join('')}</div></div>`;return}
  if(jv==='hijo1'){const h=S.journal[jcur]||{};el.innerHTML=`<div class="jn-flow"><div class="jn-top"><button class="jn-hback">‹ Volver a las cartas</button></div><div class="jn-k">Carta · ${jfmt(h.d||tk)}</div><h2>Para mi futuro hijo o hija</h2><textarea class="jn-t jn-h" placeholder="Escribí acá…">${esc(h.txt||'')}</textarea><div class="jn-bar"><span></span><span></span><button class="btn jn-hback">Guardar y cerrar</button></div></div>`;jfit(el.querySelector('.jn-t'));return}
- if(jv==='read'){const hs=jSheets().filter(x=>x.k===jread);if(!hs.length){jv='home';return rJournal()}const h={k:jread,qa:hs.flatMap(x=>x.qa)};el.innerHTML=`<div class="jn-flow"><div class="jn-top"><button class="jn-back">‹ Volver al Journal</button></div><div class="jn-hand">días anteriores</div><h3 class="jn-hl">Respuestas del ${jlong(h.k)}</h3><div class="jn-read">${h.qa.map(([q,a])=>`<div><b>${esc(q)}</b><p>${esc(a).replace(/\n/g,'<br>')}</p></div>`).join('')}</div></div>`;return}
+ if(jv==='read'){const [rty,rk]=jread.split('|');const hs=jSheets().filter(x=>x.k===rk&&x.ty===rty);if(!hs.length){jv='home';return rJournal()}const h={k:rk,ty:rty,qa:hs.flatMap(x=>x.qa)};el.innerHTML=`<div class="jn-flow"><div class="jn-top"><button class="jn-back">‹ Volver al Journal</button></div><div class="jn-hand">días anteriores</div><h3 class="jn-hl">${jrl(h)}</h3><div class="jn-read">${h.qa.map(([q,a])=>`<div><b>${esc(q)}</b><p>${esc(a).replace(/\n/g,'<br>')}</p></div>`).join('')}</div></div>`;return}
  const mi=parse(tk).getMonth(),MF=(S.journal.meses||{})[mi+1]||{},mdef=JMES[mi],mf=MF.f??(mdef[0]+(mdef[1]?'. '+mdef[1]:'')),ma=MF.a??mdef[2],O=S.journal.sobremi||{},sob=JSOB.filter(([f])=>String(O[f]||'').trim()).length,LD=S.journal.listas?.dejar||[],HJ=jHijos(),cd=Object.values((S.journal.carta||{}).a||{}).filter(v=>String(v).trim()).length;
  const o=jToday(),done=o.qs.filter((_,i)=>String(o.a?.[i]||'').trim()).length,C=S.journal.carta||{},W=S.journal['w-'+key(monday(T0()))]||{},wd=JDOM.filter((_,i)=>String(W['a'+(i+1)]||'').trim()).length,dl=Math.max(0,Math.round((new Date(2027,11,31)-parse(tk))/864e5));
  const SH=jSheets();
- const pd=(n,t)=>n?`${n} de ${t}`:'›',ok=v=>v?'✓':'›',sun=parse(tk).getDay()===0;
- const G3=[['los domingos',[['jn-dom'+(sun?' jn-on':''),'Cierre del domingo',wd===3?'✓':'›']]],['una sola vez',[['jn-sob1','Sobre mí',ok(sob===6)],['jn-car','Carta a mí',ok(cd===10)]]],['cuando tenga ganas',[['','Soltar 2026',pd(jrc('soltar'),JREC.soltar.Q.length),'soltar'],['','Amor propio',pd(jrc('amor'),21),'amor'],['jn-hij','Cartas a mi futuro hijo o hija','›'],['jn-lis','Cosas que quiero dejar de hacer','›']]]];
- el.innerHTML=`<div class="jn-g"><div class="jn-sheet">${JBOW}${JSTAR}<div class="jn-hand">todos los días · ${jfmt(tk).toLowerCase()}</div><h3 class="jn-hl">Preguntas de hoy</h3><p class="jn-st">${done?`${done} de ${o.qs.length} respondidas`:`${o.qs.length} preguntas`}</p><button class="btn jn-go">${done?'Seguir':'Empezar'} ›</button>
-  <div class="jn-idx jn-g3">${G3.map(([h,l])=>`<div><div class="jn-hand">${h}</div>${l.map(([c,t,st,rec])=>`<button class="jn-ir ${c}"${rec?` data-rec="${rec}"`:''}><span>${t}</span><i></i><em${st==='✓'?' class="ok"':''}>${st}</em></button>`).join('')}</div>`).join('')}</div>
-  <div class="jn-idx"><div class="jn-hand">días anteriores</div>${SH.length?(()=>{const ks=[...new Set(SH.map(h=>h.k))],G={};ks.forEach(k=>{const m=k.slice(0,7);(G[m]=G[m]||[]).push(k)});return Object.entries(G).map(([m,l])=>`<div class="jn-mo"><div class="jn-mh">${MES[+m.slice(5)-1]}</div><div class="jn-ix">${l.map(k=>`<button class="jn-pi jn-ir" data-k="${k}"><span>Respuestas del ${jlong(k)}</span><i></i><em>›</em></button>`).join('')}</div></div>`).join('')})():'<p class="jn-empty">Todavía no hay días.</p>'}</div></div></div>`}
+ const pd=(n,t)=>n?`${n} de ${t}`:'›',ok=v=>v?'✓':'›',T=parse(tk),nsun=addD(T,(7-T.getDay())%7),eom=new Date(T.getFullYear(),T.getMonth()+1,0),DS=['dom','lun','mar','mié','jue','vie','sáb'],dsh=d=>`${DS[d.getDay()]} ${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`,M=S.journal['m-'+tk.slice(0,7)]||{},md=JMQ.filter((_,i)=>String(M['a'+(i+1)]||'').trim()).length;
+ const row=([c,t,st,rec])=>`<button class="jn-ir ${c}"${rec?` data-rec="${rec}"`:''}><span>${t}</span><i></i><em${st==='✓'?' class="ok"':''}>${st}</em></button>`;
+ const sec=(t,when,rows)=>`<section class="jn-sec"><div class="jn-sh"><h3 class="jn-hl">${t}</h3>${when?`<span class="jn-hand">${when}</span>`:''}</div>${rows.map(row).join('')}</section>`;
+ const ks={};for(const h of SH){if((h.ty==='w'&&h.k===key(monday(T)))||(h.ty==='m'&&h.k.slice(0,7)===tk.slice(0,7)))continue;const g=ks[h.ty]=ks[h.ty]||[];if(!g.includes(h.k))g.push(h.k)}
+ el.innerHTML=`<div class="jn-g"><div class="jn-sheet">${JBOW}${JSTAR}
+  <section class="jn-sec jn-day"><div class="jn-sh"><h3 class="jn-hl jn-big">Diario</h3><span class="jn-hand">${jfmt(tk).toLowerCase()}</span></div><p class="jn-st">Preguntas de hoy · ${done?`${done} de ${o.qs.length} respondidas`:`${o.qs.length} preguntas`}</p><button class="btn jn-go">${done?'Seguir':'Empezar'} ›</button></section>
+  <div class="jn-two">${sec('Semanal',`próximo: ${dsh(nsun)}`,[['jn-dom','Cierre del domingo',wd?`${wd} de 3`:'›']])}${sec('Mensual',`próximo: ${dsh(eom)}`,[['jn-mcl','Cierre del mes',md?`${md} de 3`:'›']])}</div>
+  <div class="jn-two">${sec('Anual','',[['','Soltar 2026',jrc('soltar')===JREC.soltar.Q.length?'✓':pd(jrc('soltar'),JREC.soltar.Q.length),'soltar'],['jn-sob1','Sobre mí',ok(sob===6)],['jn-car','Carta a mí',ok(cd===10)]])}${sec('Sin fecha','',[['','Amor propio',pd(jrc('amor'),21),'amor'],['jn-hij','Cartas a mi futuro hijo o hija','›'],['jn-lis','Cosas que quiero dejar de hacer','›']])}</div>
+  <section class="jn-sec jn-prev2"><div class="jn-sh"><h3 class="jn-hl">Días anteriores</h3></div>${SH.length?`<div class="jn-three">${Object.entries(JTY).filter(([ty])=>ks[ty]).map(([ty,t])=>`<div><div class="jn-hand">${t.toLowerCase()}</div>${ks[ty].map(k=>`<button class="jn-pi jn-ir" data-k="${ty}|${k}"><span>${jrl({k,ty}).replace('Respuestas del ','')}</span><i></i><em>›</em></button>`).join('')}</div>`).join('')}</div>`:'<p class="jn-empty">Todavía no hay días.</p>'}</section></div></div>`}
 function jfit(t){if(!t)return;t.style.height='auto';t.style.height=Math.max(t.scrollHeight,t.classList.contains('jn-t')?260:64)+'px'}
 $('jx').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;jfit(t);if(!loaded)return;const tk=key(T0());
  if(jv==='flow'){const o=jToday();o.a=o.a||{};o.a[t.dataset.i]=t.value;save('journal','p-'+tk,800);jMark(tk);const d=$('jx').querySelector(`.jn-dots button[data-i="${t.dataset.i}"]`);if(d)d.classList.toggle('ok',!!t.value.trim())}
  else if(jv==='dom'){const id='w-'+key(monday(T0()));JD(id)['a'+(jstep+1)]=t.value;save('journal',id,800)}
+ else if(jv==='mes'){const id='m-'+tk.slice(0,7);JD(id)['a'+(jstep+1)]=t.value;save('journal',id,800)}
  else if(jv==='carta'){const c=JD('carta');c.a=c.a||{};c.a[jstep]=t.value;c.d=c.d||tk;save('journal','carta',800)}
  else if(JREC[jv]){const c=JD(jv);c.a=c.a||{};c.a[jstep]=t.value;c.d=c.d||tk;save('journal',jv,800)}
  else if(jv==='sobre'){const c=JD('sobremi');c[t.dataset.f]=t.value;c.d=c.d||tk;save('journal','sobremi',800)}
@@ -2604,17 +2624,17 @@ const jgo=(v,s=0)=>{document.activeElement?.blur();jv=v;jstep=s;rJournal();scrol
 $('jx').addEventListener('click',e=>{const t=e.target;
  if(t.closest('.jn-back')){jgo('home');return}
  if(t.closest('.jn-go')){const o=jToday();const f=o.qs.findIndex((_,i)=>!String(o.a?.[i]||'').trim());jgo('flow',f<0?0:f);return}
- if(t.closest('.jn-dom')){jgo('dom');return}if(t.closest('.jn-car')){const c=S.journal.carta?.a||{};const f=JCAR.findIndex((_,i)=>!String(c[i]||'').trim());jgo('carta',f<0?0:f);return}
+ if(t.closest('.jn-dom')){jgo('dom');return}if(t.closest('.jn-mcl')){jgo('mes');return}if(t.closest('.jn-car')){const c=S.journal.carta?.a||{};const f=JCAR.findIndex((_,i)=>!String(c[i]||'').trim());jgo('carta',f<0?0:f);return}
  const rc=t.closest('[data-rec]');if(rc){const id=rc.dataset.rec,c=S.journal[id]?.a||{};const f=JREC[id].Q.findIndex((_,i)=>!String(c[i]||'').trim());jgo(id,f<0?0:f);return}
  if(t.closest('.jn-sob1')){jgo('sobre');return}if(t.closest('.jn-lis')){jgo('lista');return}if(t.closest('.jn-hij')||t.closest('.jn-hback')){jgo('hijo');return}
  if(t.closest('.jn-hnew')){if(!loaded)return;jcur=jnew();S.journal[jcur]={d:key(T0()),txt:''};jgo('hijo1');$('jx').querySelector('.jn-t')?.focus();return}
  const hi=t.closest('.jn-hi');if(hi){jcur=hi.dataset.id;jgo('hijo1');return}
  const ck=t.closest('.jn-ck');if(ck&&loaded){const x=S.journal.listas.dejar[+ck.dataset.i];x.ok=!x.ok;save('journal','listas',0);rJournal();return}
  const dl=t.closest('.jn-del');if(dl&&loaded){S.journal.listas.dejar.splice(+dl.dataset.i,1);save('journal','listas',0);rJournal();return}
- const pi=t.closest('.jn-pi:not(.jn-hi)');if(pi){jread=pi.dataset.k;jgo('read');return}
+ const pi=t.closest('.jn-pi:not(.jn-hi)');if(pi){jread=pi.dataset.k;/*ty|k*/jgo('read');return}
  const d=t.closest('.jn-dots button');if(d){document.activeElement?.blur();jstep=+d.dataset.i;rJournal();return}
  if(t.closest('.jn-prev')){document.activeElement?.blur();jstep=Math.max(0,jstep-1);rJournal();return}
- if(t.closest('.jn-next')||t.closest('.jn-skip')){const n=jv==='dom'?3:jv==='carta'?10:JREC[jv]?JREC[jv].Q.length:jToday().qs.length;if(jstep>=n-1){jgo('home');return}document.activeElement?.blur();jstep++;rJournal();return}
+ if(t.closest('.jn-next')||t.closest('.jn-skip')){const n=jv==='dom'||jv==='mes'?3:jv==='carta'?10:JREC[jv]?JREC[jv].Q.length:jToday().qs.length;if(jstep>=n-1){jgo('home');return}document.activeElement?.blur();jstep++;rJournal();return}
  const ch=t.closest('button.jn-chip');if(ch){if(!loaded)return;const tk=key(T0()),o=jToday(),th=ch.dataset.t||null;if(o.th===th||Object.values(o.a||{}).some(v=>String(v).trim()))return;const mid=o.qs.slice(2,9).map((q,i)=>String(o.a?.[i+2]||'').trim()?q.id:null);const nm=jMiddle(th,mid);o.th=th;o.qs=[o.qs[0],o.qs[1],...nm.map(id=>({id,t:jq2t(id)})),o.qs[9]];save('journal','p-'+tk,0);rJournal()}});
 
 /* ---------- boot ---------- */
